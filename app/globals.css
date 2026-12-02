@@ -34,7 +34,7 @@ button{color:inherit}
 .eyebrow-line{display:inline-block;width:28px;height:1px;background:var(--acid)}
 .section-heading h2,.manifesto h2,.newsletter h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(76px,11vw,154px);font-weight:900;line-height:.77;letter-spacing:-3px;margin:0}
 .hero h1 em,.section-heading h2 em,.manifesto h2 em,.newsletter h2 em{font-style:normal;color:var(--acid)}
-.hero-line{white-space:nowrap;display:inline-block}.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,5.5vw,77px);font-weight:900;line-height:.9;letter-spacing:-1.5px;margin:0}
+.hero-line{white-space:nowrap;display:inline-block}.hero-limits{display:block;width:100%;text-align:center}.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,5.5vw,77px);font-weight:900;line-height:.9;letter-spacing:-1.5px;margin:0}
 .hero-dot{color:var(--acid)}
 .hero-bottom{display:flex;align-items:center;gap:65px;margin-top:37px}
 .hero-bottom>p{font-size:12px;line-height:1.8;color:#ffffffc2}
@@ -50,7 +50,7 @@ button{color:inherit}
 .hero-cta-primary:hover{background:#ff1828;border-color:#ff1828}
 .hero-cta-secondary{background:#09090966;color:#fff;border:1px solid #ffffff80;backdrop-filter:blur(12px)}
 .hero-cta-secondary:hover{background:#fff;color:#090909;border-color:#fff}
-.hero-caption{position:absolute;bottom:25px;left:5.4%;font-size:8px;letter-spacing:1.7px;color:#ffffffa0}
+.hero-caption{position:absolute;bottom:25px;left:5.4%;font-size:8px;letter-spacing:1.7px;color:#ffffffa0}\n.scroll-indicator{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:#ffffffb8;font-size:8px;font-weight:700;letter-spacing:1.5px;white-space:nowrap;transition:color .2s}.scroll-indicator:hover{color:var(--acid)}.scroll-indicator i{display:block;width:30px;height:1px;background:#ffffff80}
 .ticker{background:var(--acid);color:white;overflow:hidden;height:48px;display:flex;align-items:center}
 .ticker-track{display:flex;white-space:nowrap;animation:ticker 32s linear infinite}
 .ticker-track span{font-family:'Barlow Condensed';font-size:17px;font-weight:800;letter-spacing:1.5px;padding-right:28px}
