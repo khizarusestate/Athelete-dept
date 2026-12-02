@@ -44,7 +44,7 @@ export default function Home() {
         <div className="hero-image" />
         <div className="hero-shade" />
         <div className="hero-content">
-          <h1>PLAY<br/><em>WITHOUT</em><br/>LIMITS<span className="hero-dot">.</span></h1>
+          <h1><span className="hero-line">PLAY <em>WITHOUT</em></span><br/>LIMITS<span className="hero-dot">.</span></h1>
         </div>
         <div className="hero-actions">
           <a className="hero-cta hero-cta-primary" href="#categories">SHOP EQUIPMENT <ArrowUpRight size={17}/></a>
