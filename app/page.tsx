@@ -43,9 +43,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero-image" />
         <div className="hero-shade" />
-        <div className="hero-topline"><span>PERFORMANCE EQUIPMENT / EST. 2024</span><span>31° 31' N — 74° 21' E</span></div>
         <div className="hero-content">
-          <p className="eyebrow"><span className="eyebrow-line"/> THE GAME DOESN'T WAIT.</p>
           <h1>PLAY<br/><em>WITHOUT</em><br/>LIMITS<span className="hero-dot">.</span></h1>
           <div className="hero-bottom">
             <p>Gear that keeps up with your ambition.<br/>Every detail. Every match. Every moment.</p>
