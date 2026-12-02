@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Search, ShoppingBag,
   Menu, X, Instagram, MoveUpRight, ShieldCheck, Truck, RefreshCw,
@@ -19,10 +19,37 @@ const products = [
   { tag: "LIMITED DROP", name: "PRO GRIP GLOVES", category: "CRICKET / BATTING", price: "Rs. 4,200", old: "Rs. 4,800", image: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=85" },
 ];
 
+const Letters = ({ text, start }: { text: string; start: number }) => (
+  <>
+    {text.split("").map((c, i) => (
+      <span className="ch" key={i} style={{ animationDelay: `${start + i * 0.045}s`, "--i": i } as React.CSSProperties}>{c === " " ? "\u00a0" : c}</span>
+    ))}
+  </>
+);
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+
+  const onHeroMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", `${x * 100}%`);
+    el.style.setProperty("--my", `${y * 100}%`);
+    el.style.setProperty("--px", String(x - 0.5));
+    el.style.setProperty("--py", String(y - 0.5));
+  };
+  const magnet = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const b = e.currentTarget;
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+  };
+  const unmagnet = (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.transform = ""; };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -41,32 +68,37 @@ export default function Home() {
           <a href="#featured" onClick={() => setMenuOpen(false)}>New arrivals</a>
           <a href="#story" onClick={() => setMenuOpen(false)}>Our standard</a>
         </nav>
-        <a className="lux-brand" href="#" aria-label="Athletic Dept. home"><span className="lux-brand-name">Athletic Dept.</span></a>
+        <a className="lux-brand" href="#" aria-label="Athletic Dept. home"><span className="lux-brand-name">Athletic Dept<span className="lux-dot">.</span></span></a>
         <div className="lux-actions">
           <button className="lux-icon-btn lux-search" aria-label="Search"><Search size={19} strokeWidth={1.5}/></button>
           <button className="lux-icon-btn" aria-label="Shopping bag"><ShoppingBag size={19} strokeWidth={1.5}/><span>Bag ({cartCount})</span></button>
         </div>
       </header>
 
-      <section className="lux-hero">
-        <div className="lux-hero-image" />
+      <section className="lux-hero" ref={heroRef} onMouseMove={onHeroMove}>
+        <div className="lux-hero-parallax"><div className="lux-hero-image" /></div>
         <div className="lux-hero-shade" />
+        <div className="lux-orb lux-orb-a" />
+        <div className="lux-orb lux-orb-b" />
+        <div className="lux-hero-glow" />
+        <div className="lux-grain" />
         <div className="lux-hero-frame" />
         <div className="lux-hero-content">
-          <h1><span className="reveal-line"><span>Play without</span></span><span className="reveal-line"><span>limits.</span></span></h1>
-          <p className="lux-hero-sub lux-fade" style={{ animationDelay: "1.15s" }}>Premium cricket, football and hockey equipment, made for athletes who take the game personally.</p>
-          <div className="lux-hero-actions lux-fade" style={{ animationDelay: "1.3s" }}>
-            <a className="lux-btn lux-btn-primary" href="#categories">Shop equipment</a>
-            <a className="lux-btn lux-btn-ghost" href="#featured">Explore the collection</a>
+          <h1 aria-label="Play without limits.">
+            <span className="reveal-line" aria-hidden="true"><Letters text="Play without" start={0.5} /></span>
+            <span className="reveal-line line-outline" aria-hidden="true"><Letters text="limits." start={1.15} /></span>
+          </h1>
+          <div className="lux-hero-actions lux-fade" style={{ animationDelay: "1.6s" }}>
+            <a className="lux-btn lux-btn-primary" href="#categories" onMouseMove={magnet} onMouseLeave={unmagnet}>Shop equipment</a>
+            <a className="lux-btn lux-btn-ghost" href="#featured" onMouseMove={magnet} onMouseLeave={unmagnet}>Explore</a>
           </div>
         </div>
-        <div className="lux-hero-bar lux-fade" style={{ animationDelay: "1.6s" }}>
-          <span className="lux-caption">Engineered for the obsessed</span>
-          <a className="lux-scroll" href="#categories"><span>Scroll</span><i/></a>
+        <div className="lux-hero-bar lux-fade" style={{ animationDelay: "2s" }}>
+          <a className="lux-scroll" href="#categories" aria-label="Scroll to categories"><span>Scroll</span><i/></a>
         </div>
       </section>
 
-      <section className="lux-ticker" aria-label="Brand values"><div className="lux-ticker-track">{Array.from({length: 4}).map((_, i) => <span key={i}>Built to perform <b>◆</b> No shortcuts <b>◆</b> Play your way <b>◆</b> Made for the game <b>◆</b></span>)}</div></section>
+      <section className="lux-ticker" aria-label="Brand values"><div className="lux-ticker-track">{Array.from({length: 4}).map((_, i) => <span key={i}>Play <b>✦</b> <em>Perform</em> <b>✦</b> Repeat <b>✦</b> <em>No shortcuts</em> <b>✦</b></span>)}</div></section>
 
       <section className="category-section section-pad" id="categories">
         <div className="section-heading"><div><p className="eyebrow dark-eyebrow">01 / FIND YOUR GAME</p><h2>YOUR SPORT.<br/><em>YOUR TERRITORY.</em></h2></div><p className="section-intro">Different disciplines. One standard.<br/>Find the equipment that moves you forward.</p></div>
