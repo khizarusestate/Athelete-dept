@@ -34,7 +34,7 @@ button{color:inherit}
 .eyebrow-line{display:inline-block;width:28px;height:1px;background:var(--acid)}
 .section-heading h2,.manifesto h2,.newsletter h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(76px,11vw,154px);font-weight:900;line-height:.77;letter-spacing:-3px;margin:0}
 .hero h1 em,.section-heading h2 em,.manifesto h2 em,.newsletter h2 em{font-style:normal;color:var(--acid)}
-.hero-line{white-space:nowrap;display:inline-block}.hero-limits{display:flex;justify-content:center;width:100%;text-align:center;transform:translateX(-190px)}.hero h1{width:100%;font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,5.5vw,77px);font-weight:900;line-height:.9;letter-spacing:-1.5px;margin:0}
+.hero-line{white-space:nowrap;display:inline-block}.hero-limits{display:flex;justify-content:center;width:100%;text-align:center;transform:translateX(-180px)}.hero h1{width:100%;font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,5.5vw,77px);font-weight:900;line-height:.9;letter-spacing:-1.5px;margin:0}
 .hero-dot{color:var(--acid)}
 .hero-bottom{display:flex;align-items:center;gap:65px;margin-top:37px}
 .hero-bottom>p{font-size:12px;line-height:1.8;color:#ffffffc2}
