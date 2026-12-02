@@ -82,7 +82,6 @@ export default function Home() {
         <div className="lux-orb lux-orb-b" />
         <div className="lux-hero-glow" />
         <div className="lux-grain" />
-        <div className="lux-hero-frame" />
         <div className="lux-hero-content">
           <h1 aria-label="Play without limits.">
             <span className="reveal-line" aria-hidden="true"><Letters text="Play without" start={0.5} /></span>
