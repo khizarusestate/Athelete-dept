@@ -7,21 +7,9 @@ import {
 } from "lucide-react";
 
 const categories = [
-  {
-    number: "01", name: "CRICKET", sub: "Own the crease.", count: "120+ PRODUCTS",
-    image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1200&q=90",
-    className: "cricket",
-  },
-  {
-    number: "02", name: "FOOTBALL", sub: "Make your moment.", count: "86+ PRODUCTS",
-    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=90",
-    className: "football",
-  },
-  {
-    number: "03", name: "HOCKEY", sub: "Play beyond limits.", count: "64+ PRODUCTS",
-    image: "https://images.unsplash.com/photo-1580748141549-71748dbe0b3d?auto=format&fit=crop&w=1200&q=90",
-    className: "hockey",
-  },
+  { number: "01", name: "CRICKET", sub: "Own the crease.", count: "120+ PRODUCTS", image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1200&q=90" },
+  { number: "02", name: "FOOTBALL", sub: "Make your moment.", count: "86+ PRODUCTS", image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=90" },
+  { number: "03", name: "HOCKEY", sub: "Play beyond limits.", count: "64+ PRODUCTS", image: "https://images.unsplash.com/photo-1580748141549-71748dbe0b3d?auto=format&fit=crop&w=1200&q=90" },
 ];
 
 const products = [
@@ -37,7 +25,6 @@ export default function Home() {
 
   return (
     <main>
-      <div className="announcement">BUILT FOR THE GAME. MADE FOR THE NEXT. <span>FREE DELIVERY ON ORDERS OVER RS. 10,000 ↗</span></div>
       <header className="header">
         <a className="brand" href="#"><span className="brand-mark">A<span>.</span></span><span className="brand-name">ATHLETIC<br/>DEPT<span className="brand-period">®</span></span></a>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
