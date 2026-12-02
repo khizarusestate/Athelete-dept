@@ -46,6 +46,10 @@ export default function Home() {
         <div className="hero-content">
           <h1>PLAY<br/><em>WITHOUT</em><br/>LIMITS<span className="hero-dot">.</span></h1>
         </div>
+        <div className="hero-actions">
+          <a className="hero-cta hero-cta-primary" href="#categories">SHOP EQUIPMENT <ArrowUpRight size={17}/></a>
+          <a className="hero-cta hero-cta-secondary" href="#featured">EXPLORE COLLECTION <ArrowUpRight size={17}/></a>
+        </div>
         <div className="hero-caption">ENGINEERED FOR THE OBSESSED — VOL. 01</div>
       </section>
 
