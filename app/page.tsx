@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Search, ShoppingBag,
+  ArrowRight, ArrowUpRight, Search, ShoppingBag,
   Menu, X, Instagram, MoveUpRight, ShieldCheck, Truck, RefreshCw,
 } from "lucide-react";
 
@@ -22,39 +22,51 @@ const products = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <main>
-      <header className="header">
-        <a className="brand" href="#"><span className="brand-mark">A<span>.</span></span><span className="brand-name">ATHLETIC<br/>DEPT<span className="brand-period">®</span></span></a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          <a href="#shop" onClick={() => setMenuOpen(false)}>SHOP ALL</a>
-          <a href="#categories" onClick={() => setMenuOpen(false)}>SPORTS <span className="nav-chevron">⌄</span></a>
-          <a href="#featured" onClick={() => setMenuOpen(false)}>NEW ARRIVALS</a>
-          <a href="#story" onClick={() => setMenuOpen(false)}>OUR STANDARD</a>
+      <header className={`lux-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
+        <button className="lux-icon-btn lux-menu-btn" aria-label="Toggle menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22}/> : <Menu size={22}/>}</button>
+        <nav className={menuOpen ? "lux-nav lux-nav-open" : "lux-nav"} aria-label="Primary">
+          <a href="#shop" onClick={() => setMenuOpen(false)}>Shop all</a>
+          <a href="#categories" onClick={() => setMenuOpen(false)}>Sports</a>
+          <a href="#featured" onClick={() => setMenuOpen(false)}>New arrivals</a>
+          <a href="#story" onClick={() => setMenuOpen(false)}>Our standard</a>
         </nav>
-        <div className="header-actions">
-          <button className="icon-button search-button" aria-label="Search"><Search size={19}/></button>
-          <button className="bag-button" aria-label="Shopping bag"><ShoppingBag size={19}/><span>BAG ({cartCount})</span></button>
-          <button className="icon-button menu-button" aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
+        <a className="lux-brand" href="#" aria-label="Athletic Dept. home"><span className="lux-brand-name">Athletic Dept.</span></a>
+        <div className="lux-actions">
+          <button className="lux-icon-btn lux-search" aria-label="Search"><Search size={19} strokeWidth={1.5}/></button>
+          <button className="lux-icon-btn" aria-label="Shopping bag"><ShoppingBag size={19} strokeWidth={1.5}/><span>Bag ({cartCount})</span></button>
         </div>
       </header>
 
-      <section className="hero">
-        <div className="hero-image" />
-        <div className="hero-shade" />
-        <div className="hero-content">
-          <h1><span className="hero-line">PLAY <em>WITHOUT</em></span><br/><span className="hero-limits">LIMITS<span className="hero-dot">.</span></span></h1>
+      <section className="lux-hero">
+        <div className="lux-hero-image" />
+        <div className="lux-hero-shade" />
+        <div className="lux-hero-frame" />
+        <div className="lux-hero-content">
+          <h1><span className="reveal-line"><span>Play without</span></span><span className="reveal-line"><span>limits.</span></span></h1>
+          <p className="lux-hero-sub lux-fade" style={{ animationDelay: "1.15s" }}>Premium cricket, football and hockey equipment, made for athletes who take the game personally.</p>
+          <div className="lux-hero-actions lux-fade" style={{ animationDelay: "1.3s" }}>
+            <a className="lux-btn lux-btn-primary" href="#categories">Shop equipment</a>
+            <a className="lux-btn lux-btn-ghost" href="#featured">Explore the collection</a>
+          </div>
         </div>
-        <div className="hero-actions">
-          <a className="hero-cta hero-cta-primary" href="#categories">SHOP EQUIPMENT <ArrowUpRight size={17}/></a>
-          <a className="hero-cta hero-cta-secondary" href="#featured">EXPLORE COLLECTION <ArrowUpRight size={17}/></a>
+        <div className="lux-hero-bar lux-fade" style={{ animationDelay: "1.6s" }}>
+          <span className="lux-caption">Engineered for the obsessed</span>
+          <a className="lux-scroll" href="#categories"><span>Scroll</span><i/></a>
         </div>
-        <div className="hero-caption">ENGINEERED FOR THE OBSESSED — VOL. 01</div>
-        <a className="scroll-indicator" href="#categories"><span>SCROLL TO EXPLORE</span><i/><ArrowDownRight size={15}/></a>
       </section>
 
-      <section className="ticker" aria-label="Brand values"><div className="ticker-track">{Array.from({length: 4}).map((_, i) => <span key={i}>BUILT TO PERFORM <b>✳</b> NO SHORTCUTS <b>✳</b> PLAY YOUR WAY <b>✳</b> MADE FOR THE GAME <b>✳</b></span>)}</div></section>
+      <section className="lux-ticker" aria-label="Brand values"><div className="lux-ticker-track">{Array.from({length: 4}).map((_, i) => <span key={i}>Built to perform <b>◆</b> No shortcuts <b>◆</b> Play your way <b>◆</b> Made for the game <b>◆</b></span>)}</div></section>
 
       <section className="category-section section-pad" id="categories">
         <div className="section-heading"><div><p className="eyebrow dark-eyebrow">01 / FIND YOUR GAME</p><h2>YOUR SPORT.<br/><em>YOUR TERRITORY.</em></h2></div><p className="section-intro">Different disciplines. One standard.<br/>Find the equipment that moves you forward.</p></div>
