@@ -45,12 +45,7 @@ export default function Home() {
         <div className="hero-shade" />
         <div className="hero-content">
           <h1>PLAY<br/><em>WITHOUT</em><br/>LIMITS<span className="hero-dot">.</span></h1>
-          <div className="hero-bottom">
-            <p>Gear that keeps up with your ambition.<br/>Every detail. Every match. Every moment.</p>
-            <a className="round-link" href="#categories"><span>EXPLORE<br/>THE STORE</span><ArrowDownRight size={22}/></a>
-          </div>
         </div>
-        <div className="hero-index"><span>01</span><i/><span>03</span></div>
         <div className="hero-caption">ENGINEERED FOR THE OBSESSED — VOL. 01</div>
       </section>
 
