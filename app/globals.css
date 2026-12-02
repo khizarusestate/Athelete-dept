@@ -29,7 +29,7 @@ button{color:inherit}
 @keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1.015)}}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.91) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.12) 100%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 40%)}
 .hero-topline{position:absolute;top:29px;left:5.4%;right:5.4%;display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.4px;color:#ffffffa6}
-.hero-content{position:absolute;left:10.3%;top:40%;transform:translateY(calc(-45% - 150px));width:min(700px,80%)}
+.hero-content{position:absolute;left:calc(10.3% - 100px);top:40%;transform:translateY(calc(-45% - 150px));width:min(700px,80%)}
 .eyebrow{font-size:9px;letter-spacing:2px;font-weight:700;display:flex;align-items:center;gap:10px;margin:0 0 20px}
 .eyebrow-line{display:inline-block;width:28px;height:1px;background:var(--acid)}
 .section-heading h2,.manifesto h2,.newsletter h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(76px,11vw,154px);font-weight:900;line-height:.77;letter-spacing:-3px;margin:0}
