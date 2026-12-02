@@ -44,13 +44,14 @@ export default function Home() {
         <div className="hero-image" />
         <div className="hero-shade" />
         <div className="hero-content">
-          <h1><span className="hero-line">PLAY <em>WITHOUT</em></span><br/>LIMITS<span className="hero-dot">.</span></h1>
+          <h1><span className="hero-line">PLAY <em>WITHOUT</em></span><br/><span className="hero-limits">LIMITS<span className="hero-dot">.</span></span></h1>
         </div>
         <div className="hero-actions">
           <a className="hero-cta hero-cta-primary" href="#categories">SHOP EQUIPMENT <ArrowUpRight size={17}/></a>
           <a className="hero-cta hero-cta-secondary" href="#featured">EXPLORE COLLECTION <ArrowUpRight size={17}/></a>
         </div>
         <div className="hero-caption">ENGINEERED FOR THE OBSESSED — VOL. 01</div>
+        <a className="scroll-indicator" href="#categories"><span>SCROLL TO EXPLORE</span><i/><ArrowDownRight size={15}/></a>
       </section>
 
       <section className="ticker" aria-label="Brand values"><div className="ticker-track">{Array.from({length: 4}).map((_, i) => <span key={i}>BUILT TO PERFORM <b>✳</b> NO SHORTCUTS <b>✳</b> PLAY YOUR WAY <b>✳</b> MADE FOR THE GAME <b>✳</b></span>)}</div></section>
