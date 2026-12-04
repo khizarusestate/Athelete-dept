@@ -5,7 +5,7 @@ export type StoredPasskey = {
   id: string;
   publicKey: string;
   counter: number;
-  transports?: AuthenticatorTransport[];
+  transports?: (AuthenticatorTransport | "cable")[];
   deviceType: string;
   backedUp: boolean;
   createdAt: string;
