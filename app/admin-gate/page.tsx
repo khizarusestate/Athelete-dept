@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, LockKeyhole, ShieldCheck, Activity } from "lucide-react";
 
 export default function AdminGate() {
-  const [pulse, setPulse] = useState(false);
-
   return (
     <main className="gate-shell">
       <div className="gate-grid" aria-hidden="true" />
@@ -24,7 +21,7 @@ export default function AdminGate() {
 
       <section className="gate-content">
         <div className="gate-emblem-wrap">
-          <div className={`gate-emblem${pulse ? " is-pulsing" : ""}`}>
+          <div className="gate-emblem">
             <span className="gate-emblem-ring gate-ring-one" />
             <span className="gate-emblem-ring gate-ring-two" />
             <span className="gate-emblem-core"><LockKeyhole size={34} strokeWidth={1.25} /></span>
