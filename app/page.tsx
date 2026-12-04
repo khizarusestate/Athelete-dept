@@ -135,12 +135,20 @@ export default function Home() {
 
       <main className={`home${ready ? " is-ready" : ""}`}>
         <header className={`hd${scrolled ? " s" : ""}`}>
-          <a className="logo" href="#top">Athletic Dept<i>.</i></a>
+          <a className="lg" href="#top" aria-label="Athletic Dept home">
+            <svg className="lg-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <path className="lg-shield" d="M6 3H42L46 11V29L24 46L2 29V11Z" />
+              <path className="lg-a" d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" />
+              <path className="lg-bar" d="M19.7 30H28.3L26.5 26H21.5Z" />
+            </svg>
+            <span className="lg-word"><b>Athletic</b><b>Dept</b></span>
+          </a>
           <nav>
-            <a href="#sports">Sports</a>
-            <a href="#shortlist">Shortlist</a>
-            <a href="#standard">Standard</a>
+            <a href="#sports"><span><em>01</em>Sports</span></a>
+            <a href="#shortlist"><span><em>02</em>Shortlist</span></a>
+            <a href="#standard"><span><em>03</em>Standard</span></a>
           </nav>
+          <a className="hd-cta" href="#shortlist">Shop now<ArrowUpRight size={16} /></a>
         </header>
 
         <section className="hero" id="top" ref={hero} onMouseMove={move}>
