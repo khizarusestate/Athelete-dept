@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     if (!credentials.length) {
       return NextResponse.json({ error: "No passkey is registered yet. Use your admin PIN and choose Register fingerprint." }, { status: 404 });
     }
-    const { rpID } = new URL(request.url);
+    const rpID = new URL(request.url).hostname;
     const options = await generateAuthenticationOptions({
       rpID,
       allowCredentials: credentials.map(item => ({ id: item.id, transports: item.transports })),
