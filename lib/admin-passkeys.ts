@@ -5,7 +5,7 @@ export type StoredPasskey = {
   id: string;
   publicKey: string;
   counter: number;
-  transports?: (AuthenticatorTransport | "cable")[];
+  transports?: ("ble" | "cable" | "hybrid" | "internal" | "nfc" | "smart-card" | "usb")[];
   deviceType: string;
   backedUp: boolean;
   createdAt: string;
@@ -89,7 +89,7 @@ export function createAdminSession() {
 }
 
 export function isAdminSession(cookieHeader: string) {
-  const match = cookieHeader.match(/(?:^|;\s*)ad_admin_session=(\d+)\.([a-f0-9]+)/);
+  const match = cookieHeader.match(/(?:^|;\\s*)ad_admin_session=(\\d+)\\.([a-f0-9]+)/);
   const secret = process.env.ADMIN_SESSION_SECRET;
   if (!match || !secret) return false;
   const issuedAt = Number(match[1]);
