@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Verify your admin PIN before registering a passkey." }, { status: 401 });
   }
   try {
-    const { rpID } = new URL(request.url);
+    const rpID = new URL(request.url).hostname;
     const { credentials } = await readPasskeys();
     const options = await generateRegistrationOptions({
       rpName: "Athletic Dept Admin",
