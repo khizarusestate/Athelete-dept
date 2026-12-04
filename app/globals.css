@@ -10,10 +10,10 @@ body{min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .intro-word span{display:block;-webkit-text-stroke:1.5px #fff}
 
 /* Layer 1: outline only, revealed left to right */
-.intro-outline{color:transparent;clip-path:inset(0 100% 0 0);animation:reveal 1.9s cubic-bezier(.65,0,.25,1) .4s forwards}
+.intro-outline{color:transparent;clip-path:inset(0 100% 0 0);animation:reveal .9s cubic-bezier(.65,0,.25,1) .2s forwards}
 /* Layer 2: red fill + red border, sweeps left to right over the white outline */
 .intro-word .intro-fill{-webkit-text-stroke-color:var(--red)}
-.intro-fill{position:absolute;inset:0;color:var(--red);clip-path:inset(0 100% 0 0);animation:reveal 1.7s cubic-bezier(.65,0,.25,1) 2.6s forwards}
+.intro-fill{position:absolute;inset:0;color:var(--red);clip-path:inset(0 100% 0 0);animation:reveal .8s cubic-bezier(.65,0,.25,1) 1.15s forwards}
 
 @keyframes reveal{to{clip-path:inset(0 0 0 0)}}
 
