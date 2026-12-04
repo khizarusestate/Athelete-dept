@@ -1,27 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, LockKeyhole, ShieldCheck, Activity, Fingerprint, KeyRound, CheckCircle2, AlertCircle, LoaderCircle } from "lucide-react";
 
-const CREDENTIAL_KEY = "athletic-dept-admin-passkey";
-
-function toBase64Url(bytes: ArrayBuffer) {
-  return btoa(String.fromCharCode(...new Uint8Array(bytes)))
-    .replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/g, "");
-}
-
-function fromBase64Url(value: string) {
-  const base = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = base + "=".repeat((4 - base.length % 4) % 4);
-  return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
-}
-
-function randomBytes(length: number) {
-  const bytes = new Uint8Array(length);
-  window.crypto.getRandomValues(bytes);
-  return bytes;
-}
 
 export default function AdminGate() {
   const [pin, setPin] = useState("");
@@ -29,11 +12,6 @@ export default function AdminGate() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<"fingerprint" | "pin">("fingerprint");
-
-  const showSuccess = (method: string) => {
-    setStatus("success");
-    setMessage(`${method} verified successfully. Admin gate access confirmed.`);
-  };
 
   const verifyPin = async () => {
     setBusy(true);
@@ -69,52 +47,74 @@ export default function AdminGate() {
     }
     setBusy(true);
     try {
-      const saved = localStorage.getItem(CREDENTIAL_KEY);
-      let credentialId = saved;
-
-      if (!credentialId) {
-        const created = await navigator.credentials.create({
-          publicKey: {
-            challenge: randomBytes(32),
-            rp: { name: "Athletic Dept", id: window.location.hostname },
-            user: {
-              id: randomBytes(16),
-              name: "athletic-dept-admin",
-              displayName: "Athletic Dept Admin",
-            },
-            pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
-            authenticatorSelection: {
-              authenticatorAttachment: "platform",
-              userVerification: "required",
-              residentKey: "preferred",
-            },
-            timeout: 60000,
-            attestation: "none",
-          },
-        }) as PublicKeyCredential | null;
-
-        if (!created) throw new Error("Passkey setup was cancelled.");
-        credentialId = toBase64Url(created.rawId);
-        localStorage.setItem(CREDENTIAL_KEY, credentialId);
-      }
-
-      const result = await navigator.credentials.get({
-        publicKey: {
-          challenge: randomBytes(32),
-          rpId: window.location.hostname,
-          allowCredentials: [{ type: "public-key", id: fromBase64Url(credentialId) }],
-          userVerification: "required",
-          timeout: 60000,
-        },
+      const optionsResponse = await fetch("/api/admin/passkey/login/options", { cache: "no-store" });
+      const options = await optionsResponse.json();
+      if (!optionsResponse.ok) throw new Error(options.error || "Unable to start fingerprint verification.");
+      const credential = await startAuthentication({ optionsJSON: options });
+      const verificationResponse = await fetch("/api/admin/passkey/login/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(credential),
       });
-      if (!result) throw new Error("Biometric verification was cancelled.");
-      showSuccess("Biometric / passkey");
+      const verification = await verificationResponse.json();
+      if (!verificationResponse.ok || !verification.verified) throw new Error(verification.error || "Biometric verification failed.");
+      setStatus("success");
+      setMessage("Fingerprint verified by server. Opening admin control center…");
+      window.location.href = "/admin";
     } catch (error) {
       const err = error as Error;
       setStatus("error");
       setMessage(err.name === "NotAllowedError"
         ? "Verification cancelled or timed out. Try again, or use your PIN."
-        : err.message || "This device could not complete passkey verification. Use your PIN.");
+        : err.message || "This device could not complete passkey verification.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const registerFingerprint = async () => {
+    if (pin.length !== 8) {
+      setStatus("error");
+      setMessage("Enter your 8-digit admin PIN first.");
+      return;
+    }
+    if (!window.isSecureContext || !navigator.credentials || !window.PublicKeyCredential) {
+      setStatus("error");
+      setMessage("Passkeys require a supported browser and secure HTTPS connection.");
+      return;
+    }
+    setBusy(true);
+    setStatus("idle");
+    setMessage("");
+    try {
+      const pinResponse = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin }),
+      });
+      const pinResult = await pinResponse.json();
+      if (!pinResponse.ok) throw new Error(pinResult.error || "Incorrect PIN.");
+
+      const optionsResponse = await fetch("/api/admin/passkey/register/options", { cache: "no-store" });
+      const options = await optionsResponse.json();
+      if (!optionsResponse.ok) throw new Error(options.error || "Unable to start passkey registration.");
+      const credential = await startRegistration({ optionsJSON: options });
+      const verifyResponse = await fetch("/api/admin/passkey/register/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(credential),
+      });
+      const verification = await verifyResponse.json();
+      if (!verifyResponse.ok || !verification.verified) throw new Error(verification.error || "Passkey registration failed.");
+      setStatus("success");
+      setMessage("Fingerprint registered and verified. Opening admin control center…");
+      window.location.href = "/admin";
+    } catch (error) {
+      const err = error as Error;
+      setStatus("error");
+      setMessage(err.name === "NotAllowedError"
+        ? "Registration cancelled or timed out. Try again."
+        : err.message || "Unable to register this device.");
     } finally {
       setBusy(false);
     }
@@ -169,13 +169,14 @@ export default function AdminGate() {
                 {busy ? <LoaderCircle size={34} /> : <Fingerprint size={38} />}
                 <span>{busy ? "VERIFYING..." : "TAP TO VERIFY"}</span>
               </button>
-              <p className="gate-method-hint">First use on this device will register a passkey. Your device may ask for fingerprint, face unlock, or screen-lock PIN.</p>
+              <p className="gate-method-hint">Use a fingerprint or your device screen-lock verification. Register this device first using the PIN CODE tab.</p>
             </div>
           ) : (
             <form className="gate-method" onSubmit={(e) => { e.preventDefault(); verifyPin(); }}>
               <label className="gate-input-label" htmlFor="admin-pin">8-DIGIT ADMIN PIN</label>
               <input id="admin-pin" className="gate-pin-input" type="password" inputMode="numeric" autoComplete="off" maxLength={8} value={pin} onChange={(e) => { setPin(e.target.value.split("").filter((ch) => ch >= "0" && ch <= "9").join("").slice(0, 8)); setStatus("idle"); setMessage(""); }} placeholder="••••••••" />
-              <button className="gate-disabled gate-pin-submit" type="submit" disabled={pin.length !== 8}>VERIFY PIN <ArrowUpRight size={16} /></button>
+              <button className="gate-disabled gate-pin-submit" type="submit" disabled={pin.length !== 8 || busy}>VERIFY PIN <ArrowUpRight size={16} /></button>
+              <button className="gate-disabled gate-pin-submit" type="button" onClick={registerFingerprint} disabled={pin.length !== 8 || busy}>{busy ? "REGISTERING..." : "VERIFY PIN & REGISTER FINGERPRINT"} <Fingerprint size={16} /></button>
             </form>
           )}
 
@@ -185,7 +186,7 @@ export default function AdminGate() {
               <span>{message}</span>
             </div>
           )}
-          <p className="gate-note">Use your admin PIN to open the control center. Biometric prompt is a device passkey demo and does not yet create an authenticated server session.</p>
+          <p className="gate-note">First time? Open PIN CODE, enter your admin PIN, then choose “Verify PIN & Register Fingerprint”. After registration, fingerprint login will be verified securely by the server.</p>
         </div>
         <Link href="/" className="gate-back"><ArrowLeft size={15} /> RETURN TO STORE <ArrowUpRight size={14} /></Link>
       </section>
