@@ -7,11 +7,12 @@ body{min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
 .intro{min-height:100svh;display:grid;place-items:center;background:#000;padding:0 5%}
 .intro-word{position:relative;display:inline-block;margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(46px,11vw,190px);line-height:1;letter-spacing:-.01em;white-space:nowrap;user-select:none}
-.intro-word span{display:block;-webkit-text-stroke:1.5px var(--red)}
+.intro-word span{display:block;-webkit-text-stroke:1.5px #fff}
 
 /* Layer 1: outline only, revealed left to right */
 .intro-outline{color:transparent;clip-path:inset(0 100% 0 0);animation:reveal 1.9s cubic-bezier(.65,0,.25,1) .4s forwards}
-/* Layer 2: red fill, sweeps left to right after outline is fully revealed */
+/* Layer 2: red fill + red border, sweeps left to right over the white outline */
+.intro-word .intro-fill{-webkit-text-stroke-color:var(--red)}
 .intro-fill{position:absolute;inset:0;color:var(--red);clip-path:inset(0 100% 0 0);animation:reveal 1.7s cubic-bezier(.65,0,.25,1) 2.6s forwards}
 
 @keyframes reveal{to{clip-path:inset(0 0 0 0)}}
