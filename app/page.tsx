@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, RefreshCw, ShieldCheck, Truck } from "lucide-react";
+import { products, formatPrice } from "./lib/products";
 
 const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=88`;
 const sports = [
@@ -9,12 +10,7 @@ const sports = [
   { n: "02", name: "Football", sub: "Make your moment.", count: "86+ products", img: u("1574629810360-7efbbe195018", 1200) },
   { n: "03", name: "Hockey", sub: "Play beyond limits.", count: "64+ products", img: "https://www.fih.hockey/static-assets/waf-images/64/79/75/1-1/TPqhUFHVv9.jpg?v=5.29&w=1024" },
 ];
-const products = [
-  { tag: "Best seller", name: "Pro Series Bat", cat: "Cricket / English willow", price: "Rs. 28,500", old: "Rs. 32,000", img: u("1624880357913-a8539238245b", 900) },
-  { tag: "New arrival", name: "Elite Match Ball", cat: "Football / Size 5", price: "Rs. 8,900", old: "", img: u("1614632537423-1e6c2e7e0cc3", 900) },
-  { tag: "Athlete pick", name: "Carbon Edge Stick", cat: "Hockey / 90% carbon", price: "Rs. 19,500", old: "", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Field_hockey.jpg" },
-  { tag: "Limited drop", name: "Pro Grip Gloves", cat: "Cricket / Batting", price: "Rs. 4,200", old: "Rs. 4,800", img: u("1517466787929-bc90951d0974", 900) },
-];
+
 const flames = [
   { l: "-6%", t: "3.2s", d: "0s", h: 1 }, { l: "9%", t: "4.1s", d: ".6s", h: .8 }, { l: "25%", t: "3.6s", d: "1.1s", h: 1 },
   { l: "42%", t: "4.4s", d: ".3s", h: .85 }, { l: "58%", t: "3.3s", d: "1.5s", h: 1 }, { l: "74%", t: "3.9s", d: ".9s", h: .8 }, { l: "88%", t: "3.5s", d: "1.9s", h: 1 },
@@ -192,7 +188,7 @@ export default function Home() {
 
         <section className="sec" id="shortlist">
           <div className="sec-head"><h2 className="h2 serif"><span className="out" data-c>The good</span> <span className="red" data-c style={d(".25s")}>stuff.</span></h2><a className="link" href="#shortlist">View all equipment</a></div>
-          <div className="grid">{products.map((p, i) => <a href="#shortlist" className="card" key={p.name} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.img} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.cat}</small><div className="price"><strong>{p.price}</strong>{p.old && <del>{p.old}</del>}</div></a>)}</div>
+          <div className="grid">{products.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.img} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>
         </section>
 
         <section className="std" id="standard">
