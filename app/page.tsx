@@ -7,7 +7,7 @@ const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?au
 const sports = [
   { n: "01", name: "Cricket", sub: "Own the crease.", count: "120+ products", img: u("1531415074968-036ba1b575da", 1200) },
   { n: "02", name: "Football", sub: "Make your moment.", count: "86+ products", img: u("1574629810360-7efbbe195018", 1200) },
-  { n: "03", name: "Hockey", sub: "Play beyond limits.", count: "64+ products", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Field_hockey.jpg" },
+  { n: "03", name: "Hockey", sub: "Play beyond limits.", count: "64+ products", img: "https://www.fih.hockey/static-assets/waf-images/64/79/75/1-1/TPqhUFHVv9.jpg?v=5.29&w=1024" },
 ];
 const products = [
   { tag: "Best seller", name: "Pro Series Bat", cat: "Cricket / English willow", price: "Rs. 28,500", old: "Rs. 32,000", img: u("1624880357913-a8539238245b", 900) },
