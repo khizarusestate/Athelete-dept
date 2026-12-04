@@ -127,12 +127,25 @@ export default function Home() {
           <div className="intro">
             <div className="intro-bloom" aria-hidden="true" />
             <div className="intro-stage">
-              <h1 className="intro-word" aria-label="Athletic Dept">
-                <span className="intro-outline" aria-hidden="true">Athletic Dept</span>
-                <span className="intro-fill" aria-hidden="true">Athletic Dept</span>
+              <div className="intro-logo" role="img" aria-label="Athletic Dept">
+                <svg className="intro-outline" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M6 3H42L46 11V29L24 46L2 29V11Z" />
+                  <path d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" />
+                  <path d="M19.7 30H28.3L26.5 26H21.5Z" />
+                </svg>
+                <svg className="intro-fill" viewBox="0 0 48 48" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stopColor="#ff4d59" /><stop offset=".5" stopColor="#e50919" /><stop offset="1" stopColor="#a8000e" />
+                    </linearGradient>
+                  </defs>
+                  <path className="f-shield" d="M6 3H42L46 11V29L24 46L2 29V11Z" />
+                  <path className="f-a" d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" />
+                  <path className="f-bar" d="M19.7 30H28.3L26.5 26H21.5Z" />
+                </svg>
                 <i className="intro-scan intro-scan-a" aria-hidden="true" />
                 <i className="intro-scan intro-scan-b" aria-hidden="true" />
-              </h1>
+              </div>
               <div className="intro-meta">
                 <span className="intro-rule" aria-hidden="true" />
                 <p className="intro-tag">Equipment for the obsessed</p>
@@ -165,7 +178,7 @@ export default function Home() {
         <div className={`menu${menu ? " open" : ""}`} aria-hidden={!menu}>
           <nav aria-label="Primary">
             {links.map((l, i) => (
-              <a key={l.n} href={l.h} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)} style={d(`${0.2 + i * 0.09}s`)}><em>0{i + 1}</em><span>{l.n}</span></a>
+              <a key={l.n} href={l.h} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)} style={d(`${0.2 + i * 0.09}s`)}><span>{l.n}</span><ArrowUpRight size={40} strokeWidth={1.2} /></a>
             ))}
           </nav>
           <p>Equipment for the obsessed</p>
