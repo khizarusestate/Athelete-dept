@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RefreshCw, ShieldCheck, Truck } from "lucide-react";
+import { ArrowUpRight, RefreshCw, ShieldCheck, Truck } from "lucide-react";
 
 const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=88`;
 const sports = [
@@ -94,10 +94,10 @@ export default function Home() {
               <span className="hx-l" aria-hidden="true"><span>Play without</span></span>
               <span className="hx-l" aria-hidden="true"><span className="hx-red">limits.</span></span>
             </h1>
-            <div className="hero-cta fade" style={d("1.2s")}>
-              <a className="btn btn-p" href="#sports">Shop equipment</a>
-              <a className="btn btn-g" href="#shortlist">Explore</a>
-            </div>
+          </div>
+          <div className="cta fade" style={d("1.2s")}>
+            <a className="cta-p" href="#sports">Shop equipment<span className="cta-i"><ArrowUpRight size={20} /></span></a>
+            <a className="cta-g" href="#shortlist">Explore</a>
           </div>
         </section>
 
