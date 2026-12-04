@@ -45,10 +45,10 @@ export default function ProductDetailPage() {
           <p className="pd-description">{product.description}</p>
 
           <div className="pd-actions">
-            <button className="pd-add" disabled={!product.inStock} onClick={() => window.dispatchEvent(new CustomEvent("athletic:add-to-cart", { detail: { slug: product.slug } }))}>
-              Add to bag <ArrowUpRight size={19}/>
-            </button>
-            <p>Guest checkout · No account required</p>
+            <Link className="pd-add" href="/#shortlist">
+              Continue shopping <ArrowUpRight size={19}/>
+            </Link>
+            <p>Shopping bag and guest checkout are coming in the next step.</p>
           </div>
 
           <div className="pd-benefits">
