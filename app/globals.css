@@ -626,3 +626,32 @@ a{color:inherit;text-decoration:none}
 @keyframes gateGrid{to{background-position:54px 54px}}@keyframes gateBreathe{to{transform:scale(1.18);opacity:.22}}@keyframes gateBlink{50%{opacity:.35;box-shadow:0 0 3px #e50919}}@keyframes gateSpin{to{transform:rotate(360deg)}}@keyframes gateCore{50%{box-shadow:0 0 48px rgba(229,9,25,.28),inset 0 0 26px rgba(229,9,25,.18)}}@keyframes gateDrop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}@keyframes gateRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes gateTitle{from{opacity:0;transform:translateY(22px);letter-spacing:.12em}to{opacity:1;transform:none;letter-spacing:.015em}}@keyframes gatePanel{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media(max-width:600px){.gate-shell{padding:0 6%}.gate-top{height:72px}.gate-content{padding:42px 0 52px}.gate-emblem{width:98px;height:98px}.gate-emblem-core{width:58px;height:58px}.gate-copy{font-size:13px;margin:16px 0 26px}.gate-panel{padding:17px 15px}.gate-footer{font-size:7px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.gate-shell *{animation:none!important;transition:none!important}}
+
+/* Admin gate verification methods */
+.gate-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+.gate-tab{height:44px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);color:#827879;font:700 10px 'Barlow Condensed',sans-serif;letter-spacing:.16em;cursor:pointer;transition:all .3s}
+.gate-tab svg{color:#8d7477;transition:color .3s,transform .3s}
+.gate-tab:hover{border-color:rgba(229,9,25,.4);color:#eee}
+.gate-tab.active{border-color:rgba(229,9,25,.65);background:linear-gradient(110deg,rgba(229,9,25,.17),rgba(229,9,25,.035));color:#fff;box-shadow:inset 0 -2px #e50919,0 5px 24px rgba(229,9,25,.08)}
+.gate-tab.active svg{color:#ff5260;transform:scale(1.12)}
+.gate-method{min-height:166px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:gateMethodIn .4s both}
+.gate-fingerprint{width:100%;min-height:126px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;border:1px solid rgba(229,9,25,.25);background:radial-gradient(ellipse at 50% 100%,rgba(229,9,25,.13),transparent 65%),rgba(0,0,0,.18);color:#ff5360;cursor:pointer;transition:border-color .35s,background .35s,box-shadow .35s}
+.gate-fingerprint:hover{border-color:rgba(229,9,25,.7);background:radial-gradient(ellipse at 50% 100%,rgba(229,9,25,.24),transparent 65%),rgba(0,0,0,.2);box-shadow:0 0 34px rgba(229,9,25,.1)}
+.gate-fingerprint svg{filter:drop-shadow(0 0 10px rgba(229,9,25,.5));transition:transform .35s}
+.gate-fingerprint:hover svg{transform:scale(1.1)}
+.gate-fingerprint span{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#eee}
+.gate-fingerprint.scanning svg{animation:gateSpin 1.2s linear infinite}
+.gate-fingerprint:disabled{opacity:.75;cursor:wait}
+.gate-method-hint{max-width:340px;margin:12px 0 0;color:#777;font-size:10px;line-height:1.6;text-align:center}
+.gate-input-label{align-self:flex-start;margin:4px 0 9px;color:#a89b9c;font-size:9px;letter-spacing:.18em}
+.gate-pin-input{width:100%;height:52px;padding:0 16px;border:1px solid rgba(229,9,25,.35);outline:none;background:rgba(0,0,0,.35);color:#fff;font:500 20px 'Jost',sans-serif;letter-spacing:.42em;text-align:center;transition:border-color .3s,box-shadow .3s}
+.gate-pin-input:focus{border-color:#e50919;box-shadow:0 0 0 3px rgba(229,9,25,.1),0 0 24px rgba(229,9,25,.08)}
+.gate-pin-input::placeholder{color:#514849;letter-spacing:.35em}
+.gate-pin-submit{margin-top:12px;cursor:pointer;color:#fff;background:linear-gradient(100deg,rgba(229,9,25,.22),rgba(229,9,25,.08));border-color:rgba(229,9,25,.48)}
+.gate-pin-submit:disabled{opacity:.35;cursor:not-allowed}
+.gate-feedback{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:12px;border:1px solid;font-size:11px;line-height:1.5;animation:gateRise .35s both}
+.gate-feedback.success{border-color:rgba(54,190,119,.35);background:rgba(54,190,119,.07);color:#8be0b2}
+.gate-feedback.error{border-color:rgba(229,9,25,.35);background:rgba(229,9,25,.07);color:#ff8790}
+.gate-feedback svg{flex:none;margin-top:1px}
+@keyframes gateMethodIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.gate-method{min-height:150px}.gate-fingerprint{min-height:116px}.gate-tab{font-size:9px;letter-spacing:.12em}}
