@@ -22,3 +22,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Admin authentication is not configured" }, { status: 503 });
   }
 }
+
+export async function GET(request: Request) {
+  const cookie = request.headers.get("cookie") || "";
+  const match = cookie.match(/(?:^|;\\s*)ad_admin_session=([a-f0-9]+)/);
+  if (!match || !process.env.ADMIN_SESSION_SECRET) return NextResponse.json({ authenticated: false }, { status: 401 });
+  const expected = Buffer.from(signature());
+  const supplied = Buffer.from(match[1]);
+  const valid = supplied.length === expected.length && timingSafeEqual(supplied, expected);
+  return NextResponse.json({ authenticated: valid }, { status: valid ? 200 : 401 });
+}
