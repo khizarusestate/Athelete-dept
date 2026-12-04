@@ -148,7 +148,6 @@ export default function Home() {
               </div>
               <div className="intro-meta">
                 <span className="intro-rule" aria-hidden="true" />
-                <p className="intro-tag">Equipment for the obsessed</p>
               </div>
             </div>
             <div className="intro-grain" aria-hidden="true" />

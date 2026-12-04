@@ -39,13 +39,9 @@ body{min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .intro-meta{width:100%;display:flex;flex-direction:column;align-items:center}
 .intro-rule{display:block;width:100%;height:1px;margin-top:clamp(18px,2.6vw,40px);background:linear-gradient(90deg,transparent,rgba(229,9,25,.9),transparent);transform:scaleX(0);animation:rule 1.4s cubic-bezier(.2,.7,.2,1) 1.9s forwards}
 @keyframes rule{to{transform:scaleX(1)}}
-.intro-tag{margin:clamp(16px,2vw,30px) 0 0;font-family:'Jost',sans-serif;font-weight:300;font-size:clamp(10px,1.1vw,15px);letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:rgba(255,255,255,.58);opacity:0;animation:tag 1.5s cubic-bezier(.2,.7,.2,1) 2.4s forwards}
-@keyframes tag{from{opacity:0;letter-spacing:.95em}to{opacity:1;letter-spacing:.5em}}
 
 @media(max-width:650px){
 .intro-logo{width:clamp(130px,42vw,200px)}
-.intro-tag{font-size:10px;letter-spacing:.34em;padding-left:.34em}
-@keyframes tag{from{opacity:0;letter-spacing:.7em}to{opacity:1;letter-spacing:.34em}}
 }
 @media(prefers-reduced-motion:reduce){
 .intro-outline,.intro-fill{animation:none;clip-path:inset(0 0 0 0)}
@@ -53,7 +49,6 @@ body{min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .intro-bloom{animation:none;opacity:.75}
 .intro-logo{animation:none;filter:drop-shadow(0 0 26px rgba(229,9,25,.5))}
 .intro-rule{animation:none;transform:none}
-.intro-tag{animation:none;opacity:1}
 }
 
 /* ===== Home page ===== */
