@@ -86,18 +86,19 @@ export default function Home() {
         </header>
 
         <section className="hero" id="top" ref={hero} onMouseMove={move}>
+          <div className="hero-bg" />
+          <div className="hero-shade" />
           <div className="hero-glow" />
           <div>
-            <h1 className="serif" aria-label="Play without limits.">
-              <span className="cl hl out" aria-hidden="true">Play without</span>
-              <span className="cl hl red" aria-hidden="true">limits.</span>
+            <h1 className="hx" aria-label="Play without limits.">
+              <span className="hx-l" aria-hidden="true"><span>Play without</span></span>
+              <span className="hx-l" aria-hidden="true"><span className="hx-red">limits.</span></span>
             </h1>
             <div className="hero-cta fade" style={d("1.2s")}>
               <a className="btn btn-p" href="#sports">Shop equipment</a>
               <a className="btn btn-g" href="#shortlist">Explore</a>
             </div>
           </div>
-          <div className="art" aria-hidden="true"><div /></div>
         </section>
 
         <section className="tick" aria-hidden="true">
