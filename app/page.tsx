@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, RefreshCw, ShieldCheck, Truck } from "lucide-react";
-import { products, formatPrice } from "./lib/products";
+import { products as fallbackProducts, formatPrice } from "./lib/products";
 
 const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=88`;
 const sports = [
@@ -23,6 +23,8 @@ export default function Home() {
   const [phase, setPhase] = useState<"intro" | "out" | "done">("intro");
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [storeProducts, setStoreProducts] = useState(fallbackProducts);
+  useEffect(() => { fetch("/api/store", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => { if (data?.products) setStoreProducts(data.products.filter((p: {status?:string}) => p.status !== "Draft")); }).catch(() => {}); }, []);
   const menuTapCount = useRef(0);
   const router = useRouter();
 
@@ -202,7 +204,7 @@ export default function Home() {
 
         <section className="sec" id="shortlist">
           <div className="sec-head"><h2 className="h2 serif"><span className="out" data-c>The good</span> <span className="red" data-c style={d(".25s")}>stuff.</span></h2><a className="link" href="#shortlist">View all equipment</a></div>
-          <div className="grid">{products.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.image} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>
+          <div className="grid">{storeProducts.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.image} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>
         </section>
 
         <section className="std" id="standard">
