@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, ShieldCheck, Truck } from "lucide-react";
-import { products, formatPrice } from "../../lib/products";
+import { products as fallbackProducts, formatPrice } from "../../lib/products";
+import { useEffect, useState } from "react";
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
+  const [products, setProducts] = useState(fallbackProducts);
+  useEffect(() => { fetch("/api/store", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => { if (data?.products) setProducts(data.products.filter((p: {status?:string}) => p.status !== "Draft")); }).catch(() => {}); }, []);
   const product = products.find((item) => item.slug === params.slug);
 
   if (!product) {
