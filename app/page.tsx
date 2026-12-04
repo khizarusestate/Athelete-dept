@@ -249,8 +249,27 @@ export default function Home() {
         </section>
 
         <footer className="foot">
-          <p className="foot-word serif out" data-c>Athletic Dept</p>
-          <div className="foot-row"><span>© 2026 Athletic Dept.</span><span>Equipment for the obsessed</span></div>
+          <div className="foot-main">
+            <a className="foot-brand" href="#top" aria-label="Athletic Dept home">
+              <svg className="foot-mark" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M6 3H42L46 11V29L24 46L2 29V11Z" />
+                <path d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" />
+                <path d="M19.7 30H28.3L26.5 26H21.5Z" />
+              </svg>
+              <span><b>Athletic</b><b>Dept</b></span>
+            </a>
+            <nav className="foot-links" aria-label="Footer quick links">
+              <a href="#sports">Sports</a>
+              <a href="#shortlist">Shop</a>
+              <a href="#standard">Our standard</a>
+            </nav>
+            <a className="foot-top" href="#top">Back to top <ArrowUpRight size={15} /></a>
+          </div>
+          <div className="foot-bottom">
+            <span>© 2026 Athletic Dept.</span>
+            <span className="foot-note">PLAY WITHOUT LIMITS<span>.</span></span>
+            <span>Equipment for the obsessed</span>
+          </div>
         </footer>
       </main>
     </>
