@@ -7,12 +7,12 @@ const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?au
 const sports = [
   { n: "01", name: "Cricket", sub: "Own the crease.", count: "120+ products", img: u("1531415074968-036ba1b575da", 1200) },
   { n: "02", name: "Football", sub: "Make your moment.", count: "86+ products", img: u("1574629810360-7efbbe195018", 1200) },
-  { n: "03", name: "Hockey", sub: "Play beyond limits.", count: "64+ products", img: u("1580748141549-71748dbe0b3d", 1200) },
+  { n: "03", name: "Hockey", sub: "Play beyond limits.", count: "64+ products", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Field_hockey.jpg" },
 ];
 const products = [
   { tag: "Best seller", name: "Pro Series Bat", cat: "Cricket / English willow", price: "Rs. 28,500", old: "Rs. 32,000", img: u("1624880357913-a8539238245b", 900) },
   { tag: "New arrival", name: "Elite Match Ball", cat: "Football / Size 5", price: "Rs. 8,900", old: "", img: u("1614632537423-1e6c2e7e0cc3", 900) },
-  { tag: "Athlete pick", name: "Carbon Edge Stick", cat: "Hockey / 90% carbon", price: "Rs. 19,500", old: "", img: u("1580748141549-71748dbe0b3d", 900) },
+  { tag: "Athlete pick", name: "Carbon Edge Stick", cat: "Hockey / 90% carbon", price: "Rs. 19,500", old: "", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Field_hockey.jpg" },
   { tag: "Limited drop", name: "Pro Grip Gloves", cat: "Cricket / Batting", price: "Rs. 4,200", old: "Rs. 4,800", img: u("1517466787929-bc90951d0974", 900) },
 ];
 const flames = [
@@ -204,13 +204,14 @@ export default function Home() {
         </section>
 
         <section id="sports">
-          <div className="sec" style={{ paddingBottom: 56 }}>
+          <div className="sports-head">
             <h2 className="h2 serif out" data-c>Your sport.</h2>
+            <p data-r style={d(".3s")}>Three arenas. One standard.</p>
           </div>
           <div className="sports">
             {sports.map((s) => (
               <a href="#shortlist" className="sport" key={s.name}>
-                <img src={s.img} alt={`${s.name} equipment`} />
+                <img src={s.img} alt={`${s.name} equipment`} onError={(e) => { e.currentTarget.style.display = "none"; }} />
                 <div className="sport-in"><small>{s.n} / {s.count}</small><h3 className="serif">{s.name}</h3><p>{s.sub}</p></div>
               </a>
             ))}
@@ -225,7 +226,7 @@ export default function Home() {
           <div className="grid">
             {products.map((p, i) => (
               <a href="#shortlist" className="card" key={p.name} data-r style={d(`${i * 0.12}s`)}>
-                <div className="card-img"><img src={p.img} alt={p.name} /><span className="tag">{p.tag}</span><span className="add">View product</span></div>
+                <div className="card-img"><img src={p.img} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div>
                 <h3 className="serif">{p.name}</h3>
                 <small>{p.cat}</small>
                 <div className="price"><strong>{p.price}</strong>{p.old && <del>{p.old}</del>}</div>
