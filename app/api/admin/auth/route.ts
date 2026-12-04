@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   const cookie = request.headers.get("cookie") || "";
-  const match = cookie.match(/(?:^|;\\s*)ad_admin_session=([a-f0-9]+)/);
+  const match = cookie.match(/(?:^|;\s*)ad_admin_session=([a-f0-9]+)/);
   if (!match || !process.env.ADMIN_SESSION_SECRET) return NextResponse.json({ authenticated: false }, { status: 401 });
   const expected = Buffer.from(signature());
   const supplied = Buffer.from(match[1]);
