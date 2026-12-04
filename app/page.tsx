@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight, RefreshCw, ShieldCheck, Truck } from "lucide-react";
 import { products, formatPrice } from "./lib/products";
 
@@ -22,6 +23,19 @@ export default function Home() {
   const [phase, setPhase] = useState<"intro" | "out" | "done">("intro");
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  const menuTapCount = useRef(0);
+  const router = useRouter();
+
+  const handleMenuTap = () => {
+    menuTapCount.current += 1;
+    if (menuTapCount.current >= 10) {
+      menuTapCount.current = 0;
+      setMenu(false);
+      router.push("/admin-gate");
+      return;
+    }
+    setMenu((open) => !open);
+  };
   const hero = useRef<HTMLElement>(null);
   const fire = useRef<HTMLCanvasElement>(null);
   const ready = phase !== "intro";
@@ -152,7 +166,7 @@ export default function Home() {
           </a>
           <div className="hd-r">
             <a className="hd-cta" href="#shortlist">Shop now<ArrowUpRight size={16} /></a>
-            <button className={`mb${menu ? " on" : ""}`} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            <button className={`mb${menu ? " on" : ""}`} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={handleMenuTap}>
               <span className="mb-t">{menu ? "Close" : "Menu"}</span><span className="mb-i" aria-hidden="true"><i /><i /><i /></span>
             </button>
           </div>
