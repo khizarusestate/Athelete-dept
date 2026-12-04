@@ -19,11 +19,13 @@ const flames = [
   { l: "-6%", t: "3.2s", d: "0s", h: 1 }, { l: "9%", t: "4.1s", d: ".6s", h: .8 }, { l: "25%", t: "3.6s", d: "1.1s", h: 1 },
   { l: "42%", t: "4.4s", d: ".3s", h: .85 }, { l: "58%", t: "3.3s", d: "1.5s", h: 1 }, { l: "74%", t: "3.9s", d: ".9s", h: .8 }, { l: "88%", t: "3.5s", d: "1.9s", h: 1 },
 ];
+const links = [{ n: "Sports", h: "#sports" }, { n: "Shortlist", h: "#shortlist" }, { n: "Standard", h: "#standard" }];
 const d = (s: string) => ({ "--d": s }) as React.CSSProperties;
 
 export default function Home() {
   const [phase, setPhase] = useState<"intro" | "out" | "done">("intro");
   const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
   const hero = useRef<HTMLElement>(null);
   const fire = useRef<HTMLCanvasElement>(null);
   const ready = phase !== "intro";
@@ -34,6 +36,14 @@ export default function Home() {
     const t = setTimeout(() => setPhase(phase === "intro" ? "out" : "done"), phase === "intro" ? 4000 : 1000);
     return () => clearTimeout(t);
   }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "done") return;
+    document.body.style.overflow = menu ? "hidden" : "";
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [menu, phase]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -134,7 +144,7 @@ export default function Home() {
       )}
 
       <main className={`home${ready ? " is-ready" : ""}`}>
-        <header className={`hd${scrolled ? " s" : ""}`}>
+        <header className={`hd${scrolled ? " s" : ""}${menu ? " m" : ""}`}>
           <a className="lg" href="#top" aria-label="Athletic Dept home">
             <svg className="lg-mark" viewBox="0 0 48 48" aria-hidden="true">
               <path className="lg-shield" d="M6 3H42L46 11V29L24 46L2 29V11Z" />
@@ -143,13 +153,23 @@ export default function Home() {
             </svg>
             <span className="lg-word"><b>Athletic</b><b>Dept</b></span>
           </a>
-          <nav>
-            <a href="#sports"><span><em>01</em>Sports</span></a>
-            <a href="#shortlist"><span><em>02</em>Shortlist</span></a>
-            <a href="#standard"><span><em>03</em>Standard</span></a>
-          </nav>
-          <a className="hd-cta" href="#shortlist">Shop now<ArrowUpRight size={16} /></a>
+          <div className="hd-r">
+            <a className="hd-cta" href="#shortlist">Shop now<ArrowUpRight size={16} /></a>
+            <button className={`mb${menu ? " on" : ""}`} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+              <span className="mb-t">{menu ? "Close" : "Menu"}</span>
+              <span className="mb-i" aria-hidden="true"><i /><i /><i /></span>
+            </button>
+          </div>
         </header>
+
+        <div className={`menu${menu ? " open" : ""}`} aria-hidden={!menu}>
+          <nav aria-label="Primary">
+            {links.map((l, i) => (
+              <a key={l.n} href={l.h} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)} style={d(`${0.2 + i * 0.09}s`)}><em>0{i + 1}</em><span>{l.n}</span></a>
+            ))}
+          </nav>
+          <p>Equipment for the obsessed</p>
+        </div>
 
         <section className="hero" id="top" ref={hero} onMouseMove={move}>
           <div className="hero-bg" />
