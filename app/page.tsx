@@ -204,10 +204,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="tick" aria-hidden="true">
-          <div className="tick-t">{[0, 1, 2, 3].map((i) => <span key={i}>Play <b>✦</b> <em>Perform</em> <b>✦</b> Repeat <b>✦</b> <em>No shortcuts</em> <b>✦</b></span>)}</div>
-        </section>
-
         <section id="sports">
           <div className="sec" style={{ paddingBottom: 56 }}>
             <h2 className="h2 serif out" data-c>Your sport.</h2>
