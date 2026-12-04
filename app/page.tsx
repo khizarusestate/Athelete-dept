@@ -134,21 +134,14 @@ export default function Home() {
                   <path d="M19.7 30H28.3L26.5 26H21.5Z" />
                 </svg>
                 <svg className="intro-fill" viewBox="0 0 48 48" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#ff4d59" /><stop offset=".5" stopColor="#e50919" /><stop offset="1" stopColor="#a8000e" />
-                    </linearGradient>
-                  </defs>
+                  <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff4d59" /><stop offset=".5" stopColor="#e50919" /><stop offset="1" stopColor="#a8000e" /></linearGradient></defs>
                   <path className="f-shield" d="M6 3H42L46 11V29L24 46L2 29V11Z" />
                   <path className="f-a" d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" />
                   <path className="f-bar" d="M19.7 30H28.3L26.5 26H21.5Z" />
                 </svg>
-                <i className="intro-scan intro-scan-a" aria-hidden="true" />
-                <i className="intro-scan intro-scan-b" aria-hidden="true" />
+                <i className="intro-scan intro-scan-a" aria-hidden="true" /><i className="intro-scan intro-scan-b" aria-hidden="true" />
               </div>
-              <div className="intro-meta">
-                <span className="intro-rule" aria-hidden="true" />
-              </div>
+              <div className="intro-meta"><span className="intro-rule" aria-hidden="true" /></div>
             </div>
             <div className="intro-grain" aria-hidden="true" />
           </div>
@@ -158,118 +151,66 @@ export default function Home() {
       <main className={`home${ready ? " is-ready" : ""}`}>
         <header className={`hd${scrolled ? " s" : ""}${menu ? " m" : ""}`}>
           <a className="lg" href="#top" aria-label="Athletic Dept home">
-            <svg className="lg-mark" viewBox="0 0 48 48" aria-hidden="true">
-              <path className="lg-shield" d="M6 3H42L46 11V29L24 46L2 29V11Z" />
-              <path className="lg-a" d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" />
-              <path className="lg-bar" d="M19.7 30H28.3L26.5 26H21.5Z" />
-            </svg>
+            <svg className="lg-mark" viewBox="0 0 48 48" aria-hidden="true"><path className="lg-shield" d="M6 3H42L46 11V29L24 46L2 29V11Z" /><path className="lg-a" d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" /><path className="lg-bar" d="M19.7 30H28.3L26.5 26H21.5Z" /></svg>
             <span className="lg-word"><b>Athletic</b><b>Dept</b></span>
           </a>
           <div className="hd-r">
             <a className="hd-cta" href="#shortlist">Shop now<ArrowUpRight size={16} /></a>
             <button className={`mb${menu ? " on" : ""}`} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-              <span className="mb-t">{menu ? "Close" : "Menu"}</span>
-              <span className="mb-i" aria-hidden="true"><i /><i /><i /></span>
+              <span className="mb-t">{menu ? "Close" : "Menu"}</span><span className="mb-i" aria-hidden="true"><i /><i /><i /></span>
             </button>
           </div>
         </header>
 
         <div className={`menu${menu ? " open" : ""}`} aria-hidden={!menu}>
-          <nav aria-label="Primary">
-            {links.map((l, i) => (
-              <a key={l.n} href={l.h} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)} style={d(`${0.2 + i * 0.09}s`)}><span>{l.n}</span><ArrowUpRight size={40} strokeWidth={1.2} /></a>
-            ))}
-          </nav>
+          <nav aria-label="Primary">{links.map((l, i) => <a key={l.n} href={l.h} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)} style={d(`${0.2 + i * 0.09}s`)}><span>{l.n}</span><ArrowUpRight size={40} strokeWidth={1.2} /></a>)}</nav>
           <p>Equipment for the obsessed</p>
         </div>
 
         <section className="hero" id="top" ref={hero} onMouseMove={move}>
-          <div className="hero-bg" />
-          <div className="hero-shade" />
-          <div className="hero-glow" />
-          <div className="hero-flames" aria-hidden="true">
-            {flames.map((f, i) => <i key={i} style={{ left: f.l, height: `${f.h * 100}%`, animationDuration: f.t, animationDelay: f.d }} />)}
-          </div>
+          <div className="hero-bg" /><div className="hero-shade" /><div className="hero-glow" />
+          <div className="hero-flames" aria-hidden="true">{flames.map((f, i) => <i key={i} style={{ left: f.l, height: `${f.h * 100}%`, animationDuration: f.t, animationDelay: f.d }} />)}</div>
           <canvas className="hero-fire" ref={fire} aria-hidden="true" />
-          <div>
-            <h1 className="hx" aria-label="Play without limits.">
-              <span className="hx-l" aria-hidden="true"><span>Play without</span></span>
-              <span className="hx-l" aria-hidden="true"><span className="hx-red">limits.</span></span>
-            </h1>
-          </div>
-          <div className="cta fade" style={d("1.2s")}>
-            <a className="cta-p" href="#sports">Shop equipment<span className="cta-i"><ArrowUpRight size={20} /></span></a>
-            <a className="cta-g" href="#shortlist">Explore</a>
-          </div>
+          <div><h1 className="hx" aria-label="Play without limits."><span className="hx-l" aria-hidden="true"><span>Play without</span></span><span className="hx-l" aria-hidden="true"><span className="hx-red">limits.</span></span></h1></div>
+          <div className="cta fade" style={d("1.2s")}><a className="cta-p" href="#sports">Shop equipment<span className="cta-i"><ArrowUpRight size={20} /></span></a><a className="cta-g" href="#shortlist">Explore</a></div>
         </section>
 
         <section id="sports">
-          <div className="sports-head">
-            <h2 className="h2 serif out" data-c>Your sport.</h2>
-            <p data-r style={d(".3s")}>Three arenas. One standard.</p>
-          </div>
+          <div className="sports-head"><h2 className="h2 serif out" data-c>Your sport.</h2><p data-r style={d(".3s")}>Three arenas. One standard.</p></div>
           <div className="sports">
             {sports.map((s) => (
               <a href="#shortlist" className="sport" key={s.name}>
-                <img src={s.img} alt={`${s.name} equipment`} onError={(e) => { e.currentTarget.style.display = "none"; }} />
-                <div className="sport-in"><small>{s.n} / {s.count}</small><h3 className="serif">{s.name}</h3><p>{s.sub}</p></div>
+                <img src={s.img} alt={`${s.name} action`} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                <span className="sport-shade" aria-hidden="true" />
+                <span className="sport-top"><span>ATHLETIC DEPT</span><span>{s.n}</span></span>
+                <span className="sport-orbit" aria-hidden="true" />
+                <div className="sport-in"><small>{s.n} / {s.count}</small><h3 className="serif">{s.name}</h3><p>{s.sub}</p><span className="sport-action">Explore sport <ArrowUpRight size={17} /></span></div>
               </a>
             ))}
           </div>
         </section>
 
         <section className="sec" id="shortlist">
-          <div className="sec-head">
-            <h2 className="h2 serif"><span className="out" data-c>The good</span> <span className="red" data-c style={d(".25s")}>stuff.</span></h2>
-            <a className="link" href="#shortlist">View all equipment</a>
-          </div>
-          <div className="grid">
-            {products.map((p, i) => (
-              <a href="#shortlist" className="card" key={p.name} data-r style={d(`${i * 0.12}s`)}>
-                <div className="card-img"><img src={p.img} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div>
-                <h3 className="serif">{p.name}</h3>
-                <small>{p.cat}</small>
-                <div className="price"><strong>{p.price}</strong>{p.old && <del>{p.old}</del>}</div>
-              </a>
-            ))}
-          </div>
+          <div className="sec-head"><h2 className="h2 serif"><span className="out" data-c>The good</span> <span className="red" data-c style={d(".25s")}>stuff.</span></h2><a className="link" href="#shortlist">View all equipment</a></div>
+          <div className="grid">{products.map((p, i) => <a href="#shortlist" className="card" key={p.name} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.img} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.cat}</small><div className="price"><strong>{p.price}</strong>{p.old && <del>{p.old}</del>}</div></a>)}</div>
         </section>
 
         <section className="std" id="standard">
-          <div className="std-img" role="img" aria-label="Athlete training on the field" />
           <div className="std-txt">
+            <span className="std-kicker">THE ATHLETIC DEPT STANDARD</span>
             <h2 className="h2 serif"><span className="cl out" data-c>Not just equipment.</span><span className="cl red" data-c style={d(".3s")}>An edge.</span></h2>
             <p data-r style={d(".4s")}>Performance-first gear for athletes who take their game personally.</p>
-            <div className="perks" data-r style={d(".55s")}>
-              <span className="perk"><Truck size={20} />Fast delivery</span>
-              <span className="perk"><ShieldCheck size={20} />No compromise</span>
-              <span className="perk"><RefreshCw size={20} />Easy returns</span>
-            </div>
+            <div className="perks" data-r style={d(".55s")}><span className="perk"><Truck size={20} />Fast delivery</span><span className="perk"><ShieldCheck size={20} />No compromise</span><span className="perk"><RefreshCw size={20} />Easy returns</span></div>
           </div>
         </section>
 
         <footer className="foot">
           <div className="foot-main">
-            <a className="foot-brand" href="#top" aria-label="Athletic Dept home">
-              <svg className="foot-mark" viewBox="0 0 48 48" aria-hidden="true">
-                <path d="M6 3H42L46 11V29L24 46L2 29V11Z" />
-                <path d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" />
-                <path d="M19.7 30H28.3L26.5 26H21.5Z" />
-              </svg>
-              <span><b>Athletic</b><b>Dept</b></span>
-            </a>
-            <nav className="foot-links" aria-label="Footer quick links">
-              <a href="#sports">Sports</a>
-              <a href="#shortlist">Shop</a>
-              <a href="#standard">Our standard</a>
-            </nav>
+            <a className="foot-brand" href="#top" aria-label="Athletic Dept home"><svg className="foot-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 3H42L46 11V29L24 46L2 29V11Z" /><path d="M24 9L37 37H31.4L24 20.5L16.6 37H11Z" /><path d="M19.7 30H28.3L26.5 26H21.5Z" /></svg><span><b>Athletic</b><b>Dept</b></span></a>
+            <nav className="foot-links" aria-label="Footer quick links"><a href="#sports">Sports</a><a href="#shortlist">Shop</a><a href="#standard">Our standard</a></nav>
             <a className="foot-top" href="#top">Back to top <ArrowUpRight size={15} /></a>
           </div>
-          <div className="foot-bottom">
-            <span>© 2026 Athletic Dept.</span>
-            <span className="foot-note">PLAY WITHOUT LIMITS<span>.</span></span>
-            <span>Equipment for the obsessed</span>
-          </div>
+          <div className="foot-bottom"><span>© 2026 Athletic Dept.</span><span className="foot-note">PLAY WITHOUT LIMITS<span>.</span></span><span>Equipment for the obsessed</span></div>
         </footer>
       </main>
     </>
