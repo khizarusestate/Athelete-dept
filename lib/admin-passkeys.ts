@@ -89,7 +89,7 @@ export function createAdminSession() {
 }
 
 export function isAdminSession(cookieHeader: string) {
-  const match = cookieHeader.match(/(?:^|;\\s*)ad_admin_session=(\\d+)\\.([a-f0-9]+)/);
+  const match = cookieHeader.match(/(?:^|;\s*)ad_admin_session=(\d+)\.([a-f0-9]+)/);
   const secret = process.env.ADMIN_SESSION_SECRET;
   if (!match || !secret) return false;
   const issuedAt = Number(match[1]);
