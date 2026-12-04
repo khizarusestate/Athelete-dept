@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, LockKeyhole, ShieldCheck, Activity, Fingerprint, KeyRound, CheckCircle2, AlertCircle, LoaderCircle } from "lucide-react";
 
-const PIN = "11335577";
 const CREDENTIAL_KEY = "athletic-dept-admin-passkey";
 
 function toBase64Url(bytes: ArrayBuffer) {
@@ -36,13 +35,27 @@ export default function AdminGate() {
     setMessage(`${method} verified successfully. Admin gate access confirmed.`);
   };
 
-  const verifyPin = () => {
-    if (pin === PIN) {
-      showSuccess("PIN");
-    } else {
+  const verifyPin = async () => {
+    setBusy(true);
+    setStatus("idle");
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Incorrect PIN. Please try again.");
+      setStatus("success");
+      setMessage("PIN verified. Opening admin control center…");
+      window.location.href = "/admin";
+    } catch (error) {
       setStatus("error");
-      setMessage("Incorrect PIN. Please try again.");
+      setMessage(error instanceof Error ? error.message : "Unable to verify PIN.");
       setPin("");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -172,7 +185,7 @@ export default function AdminGate() {
               <span>{message}</span>
             </div>
           )}
-          <p className="gate-note">Successful verification will display a confirmation only. Dashboard coming later.</p>
+          <p className="gate-note">Use your admin PIN to open the control center. Biometric prompt is a device passkey demo and does not yet create an authenticated server session.</p>
         </div>
         <Link href="/" className="gate-back"><ArrowLeft size={15} /> RETURN TO STORE <ArrowUpRight size={14} /></Link>
       </section>
