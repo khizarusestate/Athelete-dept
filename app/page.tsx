@@ -194,7 +194,7 @@ export default function Home() {
         <section className="std" id="standard">
           <div className="std-txt">
             <span className="std-kicker">THE ATHLETIC DEPT STANDARD</span>
-            <h2 className="h2 serif"><span className="cl out" data-c>Not just equipment.</span><span className="cl red" data-c style={d(".3s")}>An edge.</span></h2>
+            <h2 className="h2 serif"><span className="cl out">Not just equipment.</span><span className="cl red">An edge.</span></h2>
             <p data-r style={d(".4s")}>Performance-first gear for athletes who take their game personally.</p>
             <div className="perks" data-r style={d(".55s")}><span className="perk"><Truck size={20} />Fast delivery</span><span className="perk"><ShieldCheck size={20} />No compromise</span><span className="perk"><RefreshCw size={20} />Easy returns</span></div>
           </div>
