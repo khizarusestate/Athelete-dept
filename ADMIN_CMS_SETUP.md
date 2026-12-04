@@ -27,5 +27,7 @@ Never put the GitHub token in a `NEXT_PUBLIC_*` variable or in client-side code.
 - Product catalogue and store settings are shared across visitors.
 - The current storefront has no working cart/checkout submission. Therefore the Orders and Customers screens intentionally do not fabricate orders or customer records.
 - Coupon validation, customer reviews, and real payment/order processing are not connected yet.
-- The fingerprint/passkey control is still a browser-side demonstration, not server-verified authentication. Use the server-verified PIN to enter the admin panel.
+- Admin passkeys use WebAuthn with server-side challenge, origin, RP ID, signature, and user-verification checks. The credential ID, public key, counter, and device metadata are stored in `data/admin-passkeys.json` through the server-side GitHub API; no biometric data or fingerprint image is collected.
+- To enrol a device: open `/admin-gate`, choose **PIN CODE**, enter the admin PIN, then select **VERIFY PIN & REGISTER FINGERPRINT**. Complete the phone's fingerprint/face/screen-lock prompt. After registration, use the **FINGERPRINT** tab for subsequent sign-ins.
+- Passkeys are bound to the domain used during registration. If the production domain changes, register the device again on the new domain. Keep the GitHub token and session secret private; the passkey storage contains public credential material, not the device's biometric data.
 - The admin API must be deployed with the environment variables above before write actions will work.
