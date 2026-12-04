@@ -80,12 +80,23 @@ export function verifyChallengeCookie(value: string | undefined, purpose: "regis
   return challenge;
 }
 
+export function createAdminSession() {
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (!secret) throw new Error("Missing ADMIN_SESSION_SECRET environment variable");
+  const issuedAt = Date.now().toString();
+  const signature = createHmac("sha256", secret).update(`athletic-dept-admin-v1:${issuedAt}`).digest("hex");
+  return `${issuedAt}.${signature}`;
+}
+
 export function isAdminSession(cookieHeader: string) {
-  const match = cookieHeader.match(/(?:^|;\s*)ad_admin_session=([a-f0-9]+)/);
+  const match = cookieHeader.match(/(?:^|;\\s*)ad_admin_session=(\\d+)\\.([a-f0-9]+)/);
   const secret = process.env.ADMIN_SESSION_SECRET;
   if (!match || !secret) return false;
-  const expected = Buffer.from(createHmac("sha256", secret).update("athletic-dept-admin-v1").digest("hex"));
-  const supplied = Buffer.from(match[1]);
+  const issuedAt = Number(match[1]);
+  const age = Date.now() - issuedAt;
+  if (!Number.isFinite(issuedAt) || age < 0 || age > 8 * 60 * 60 * 1000) return false;
+  const expected = Buffer.from(createHmac("sha256", secret).update(`athletic-dept-admin-v1:${match[1]}`).digest("hex"));
+  const supplied = Buffer.from(match[2]);
   return supplied.length === expected.length && timingSafeEqual(supplied, expected);
 }
 
