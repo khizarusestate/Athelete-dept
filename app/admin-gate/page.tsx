@@ -9,7 +9,7 @@ const CREDENTIAL_KEY = "athletic-dept-admin-passkey";
 
 function toBase64Url(bytes: ArrayBuffer) {
   return btoa(String.fromCharCode(...new Uint8Array(bytes)))
-    .replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+    .replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/g, "");
 }
 
 function fromBase64Url(value: string) {
@@ -161,7 +161,7 @@ export default function AdminGate() {
           ) : (
             <form className="gate-method" onSubmit={(e) => { e.preventDefault(); verifyPin(); }}>
               <label className="gate-input-label" htmlFor="admin-pin">8-DIGIT ADMIN PIN</label>
-              <input id="admin-pin" className="gate-pin-input" type="password" inputMode="numeric" autoComplete="off" maxLength={8} value={pin} onChange={(e) => { setPin(e.target.value.replace(/\\D/g, "").slice(0, 8)); setStatus("idle"); setMessage(""); }} placeholder="••••••••" />
+              <input id="admin-pin" className="gate-pin-input" type="password" inputMode="numeric" autoComplete="off" maxLength={8} value={pin} onChange={(e) => { setPin(e.target.value.split("").filter((ch) => ch >= "0" && ch <= "9").join("").slice(0, 8)); setStatus("idle"); setMessage(""); }} placeholder="••••••••" />
               <button className="gate-disabled gate-pin-submit" type="submit" disabled={pin.length !== 8}>VERIFY PIN <ArrowUpRight size={16} /></button>
             </form>
           )}
