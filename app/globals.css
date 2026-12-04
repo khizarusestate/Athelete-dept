@@ -357,3 +357,58 @@ a{color:inherit;text-decoration:none}
   .sport{opacity:1;transform:none}
   .sport-action{opacity:1;transform:none}
 }
+
+
+/* ===== Slim bridge between hero and sport cards ===== */
+#sports{margin:0;padding:0}
+#sports .sports-head{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  height:auto!important;
+  min-height:0!important;
+  padding:24px 5.4% 22px!important;
+  background:linear-gradient(90deg,#080607 0%,#100406 50%,#080607 100%);
+  position:relative;
+  overflow:hidden;
+}
+#sports .sports-head .h2{display:none}
+#sports .sports-head p{
+  position:relative;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  font-size:clamp(9px,1.2vw,12px);
+  letter-spacing:.28em;
+  color:rgba(255,255,255,.62);
+  white-space:nowrap;
+}
+#sports .sports-head p::before,
+#sports .sports-head p::after{
+  content:"";
+  display:block;
+  width:clamp(28px,8vw,76px);
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--red));
+  box-shadow:0 0 10px rgba(229,9,25,.45);
+}
+#sports .sports-head p::after{transform:rotate(180deg)}
+#sports .sports-head::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:34%;
+  height:1px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(229,9,25,.45),transparent);
+}
+#sports .sports{margin:0;border-top:0}
+@media(max-width:650px){
+  #sports .sports-head{padding:18px 5.4% 18px!important}
+  #sports .sports-head p{gap:12px;font-size:9px;letter-spacing:.2em}
+  #sports .sports-head p::before,#sports .sports-head p::after{width:24px}
+}
