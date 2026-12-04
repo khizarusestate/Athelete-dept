@@ -165,7 +165,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hd nav{gap:24px}}
 @media(max-width:650px){
 .hd{height:68px}.logo{font-size:16px;letter-spacing:.16em}.hd nav{gap:16px}.hd nav a{font-size:11px}
-.hero{padding-top:204px}.hx{font-size:clamp(58px,17.5vw,110px)}.cta{bottom:calc(6svh + 100px);flex-direction:column;gap:12px}.cta a{height:56px}.cta-p{padding:0 8px 0 30px}.cta-g{padding:0 32px}
+.hero{padding-top:204px}.hx{font-size:clamp(58px,17.5vw,110px)}.cta{bottom:calc(6svh + 100px);gap:8px}.cta a{height:52px;font-size:11px;letter-spacing:.1em}.cta-p{gap:14px;padding:0 6px 0 22px}.cta-i{width:40px;height:40px}.cta-g{padding:0 22px}.hero-flames{height:38vh}.hero-flames i{width:60vw}
 .sec{padding:90px 5.4%}.sec-head{flex-direction:column;align-items:flex-start}
 .sports{flex-direction:column;height:auto}.sport,.sports:hover .sport,.sports .sport:hover{flex:none;height:42vh}.sport img{filter:brightness(.6)}.sport p{opacity:1;transform:none}
 .grid{gap:14px}.card h3{font-size:20px}.add{display:none}
@@ -178,3 +178,12 @@ a{color:inherit;text-decoration:none}
 .hd,.hx-l>span,[data-r],[data-c]{animation:none!important;transition:none!important;clip-path:none!important;transform:none!important;opacity:1!important}
 .fade{animation:none!important;opacity:1}.tick-t,.cta-i,.cta-p::after{animation:none}
 }
+
+/* ===== Hero fire ===== */
+.hero-flames{position:absolute;left:0;right:0;bottom:-6vh;height:46vh;z-index:-1;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(0deg,#000 30%,transparent);mask-image:linear-gradient(0deg,#000 30%,transparent);animation:flick 2.6s linear infinite}
+.hero-flames i{position:absolute;bottom:-10%;width:26vw;border-radius:50% 50% 0 0/80% 80% 0 0;background:radial-gradient(ellipse at 50% 100%,rgba(255,150,40,.5) 0%,rgba(229,9,25,.5) 38%,transparent 72%);filter:blur(28px);transform-origin:50% 100%;animation:flame 3.4s ease-in-out infinite alternate}
+.hero-flames::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(0deg,rgba(255,90,20,.5),transparent);filter:blur(10px)}
+@keyframes flame{0%{transform:scale(.9,.7) translateX(0);opacity:.5}50%{transform:scale(1.05,1.12) translateX(-1.5vw);opacity:.95}100%{transform:scale(.95,.85) translateX(1.5vw);opacity:.65}}
+@keyframes flick{0%,100%{opacity:.7}12%{opacity:.5}27%{opacity:.78}41%{opacity:.55}58%{opacity:.8}73%{opacity:.52}88%{opacity:.72}}
+.hero-fire{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.hero-flames,.hero-flames i{animation:none}.hero-fire{display:none}}

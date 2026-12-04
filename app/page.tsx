@@ -15,12 +15,17 @@ const products = [
   { tag: "Athlete pick", name: "Carbon Edge Stick", cat: "Hockey / 90% carbon", price: "Rs. 19,500", old: "", img: u("1580748141549-71748dbe0b3d", 900) },
   { tag: "Limited drop", name: "Pro Grip Gloves", cat: "Cricket / Batting", price: "Rs. 4,200", old: "Rs. 4,800", img: u("1517466787929-bc90951d0974", 900) },
 ];
+const flames = [
+  { l: "-6%", t: "3.2s", d: "0s", h: 1 }, { l: "9%", t: "4.1s", d: ".6s", h: .8 }, { l: "25%", t: "3.6s", d: "1.1s", h: 1 },
+  { l: "42%", t: "4.4s", d: ".3s", h: .85 }, { l: "58%", t: "3.3s", d: "1.5s", h: 1 }, { l: "74%", t: "3.9s", d: ".9s", h: .8 }, { l: "88%", t: "3.5s", d: "1.9s", h: 1 },
+];
 const d = (s: string) => ({ "--d": s }) as React.CSSProperties;
 
 export default function Home() {
   const [phase, setPhase] = useState<"intro" | "out" | "done">("intro");
   const [scrolled, setScrolled] = useState(false);
   const hero = useRef<HTMLElement>(null);
+  const fire = useRef<HTMLCanvasElement>(null);
   const ready = phase !== "intro";
 
   useEffect(() => {
@@ -39,6 +44,59 @@ export default function Home() {
     }), { threshold: 0.15 });
     document.querySelectorAll("[data-r],[data-c]").forEach((el) => io.observe(el));
     return () => { window.removeEventListener("scroll", onScroll); io.disconnect(); };
+  }, []);
+
+  useEffect(() => {
+    const cv = fire.current;
+    if (!cv || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 0, h = 0, raf = 0, visible = true;
+    const resize = () => {
+      const r = cv.getBoundingClientRect();
+      w = r.width; h = r.height;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    const sp = document.createElement("canvas");
+    sp.width = sp.height = 32;
+    const sc = sp.getContext("2d")!;
+    const g = sc.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, "rgba(255,230,160,1)"); g.addColorStop(0.25, "rgba(255,120,30,.9)");
+    g.addColorStop(0.6, "rgba(229,9,25,.35)"); g.addColorStop(1, "rgba(229,9,25,0)");
+    sc.fillStyle = g; sc.fillRect(0, 0, 32, 32);
+    type P = { x: number; y: number; vx: number; vy: number; s: number; life: number; max: number; ph: number };
+    const mk = (init: boolean): P => {
+      const max = 3 + Math.random() * 4;
+      return { x: Math.random() * w, y: init ? Math.random() * h : h + 10, vx: (Math.random() - 0.5) * 0.3, vy: -(0.5 + Math.random() * 1.2), s: 6 + Math.random() * 14, life: init ? Math.random() * max : 0, max, ph: Math.random() * 6.28 };
+    };
+    const ps: P[] = Array.from({ length: w < 700 ? 35 : 70 }, () => mk(true));
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(cv);
+    let last = performance.now();
+    const tick = (t: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min((t - last) / 16.7, 3);
+      last = t;
+      if (!visible) return;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+      for (const p of ps) {
+        p.life += dt / 60;
+        if (p.life > p.max || p.y < -20) { Object.assign(p, mk(false)); continue; }
+        p.x += (p.vx + Math.sin(t / 700 + p.ph) * 0.35) * dt;
+        p.y += p.vy * dt;
+        const k = p.life / p.max;
+        ctx.globalAlpha = Math.sin(Math.PI * k) * 0.7 * (0.35 + 0.65 * (p.y / h)) * (0.7 + 0.3 * Math.sin(t / 90 + p.ph));
+        const sz = p.s * (1 - k * 0.5);
+        ctx.drawImage(sp, p.x - sz / 2, p.y - sz / 2, sz, sz);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", resize); };
   }, []);
 
   const move = (e: React.MouseEvent<HTMLElement>) => {
@@ -89,6 +147,10 @@ export default function Home() {
           <div className="hero-bg" />
           <div className="hero-shade" />
           <div className="hero-glow" />
+          <div className="hero-flames" aria-hidden="true">
+            {flames.map((f, i) => <i key={i} style={{ left: f.l, height: `${f.h * 100}%`, animationDuration: f.t, animationDelay: f.d }} />)}
+          </div>
+          <canvas className="hero-fire" ref={fire} aria-hidden="true" />
           <div>
             <h1 className="hx" aria-label="Play without limits.">
               <span className="hx-l" aria-hidden="true"><span>Play without</span></span>
