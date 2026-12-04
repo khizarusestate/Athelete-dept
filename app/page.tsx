@@ -188,7 +188,7 @@ export default function Home() {
 
         <section className="sec" id="shortlist">
           <div className="sec-head"><h2 className="h2 serif"><span className="out" data-c>The good</span> <span className="red" data-c style={d(".25s")}>stuff.</span></h2><a className="link" href="#shortlist">View all equipment</a></div>
-          <div className="grid">{products.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.img} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>
+          <div className="grid">{products.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.image} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>
         </section>
 
         <section className="std" id="standard">
