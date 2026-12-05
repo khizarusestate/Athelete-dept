@@ -8,7 +8,7 @@ const repoName=()=>process.env.GITHUB_REPOSITORY||"khizarusestate/ladiesgarments
 async function readStore() {
   const token=process.env.GITHUB_TOKEN;
   if(!token) throw new Error("Missing GITHUB_TOKEN environment variable");
-  const response=await fetch(\`https://api.github.com/repos/\${repoName()}/contents/data/store.json\`,{cache:"no-store",headers:{Authorization:\`Bearer \${token}\`,Accept:"application/vnd.github+json"}});
+  const response=await fetch(`https://api.github.com/repos/${repoName()}/contents/data/store.json`,{cache:"no-store",headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json"}});
   const file=await response.json();
   if(!response.ok) throw new Error(file.message||"Unable to read product catalogue");
   return JSON.parse(Buffer.from(String(file.content||"").replace(/\n/g,""),"base64").toString("utf8"));
