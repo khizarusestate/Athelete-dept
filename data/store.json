@@ -1,123 +1,12 @@
 {
-  "products": [
-    {
-      "slug": "pro-series-bat",
-      "tag": "Best seller",
-      "name": "Pro Series Bat",
-      "category": "Cricket",
-      "detail": "English willow · Premium grade",
-      "price": 28500,
-      "oldPrice": 32000,
-      "image": "https://images.unsplash.com/photo-1624880357913-a8539238245b?auto=format&fit=crop&w=1200&q=88",
-      "description": "A balanced cricket bat built for confident stroke play, with a comfortable handle and a clean pick-up feel.",
-      "specs": [
-        {
-          "label": "Category",
-          "value": "Cricket"
-        },
-        {
-          "label": "Material",
-          "value": "English willow"
-        },
-        {
-          "label": "Use",
-          "value": "Club and practice"
-        }
-      ],
-      "inStock": true,
-      "stock": 18,
-      "status": "Active"
-    },
-    {
-      "slug": "elite-match-ball",
-      "tag": "New arrival",
-      "name": "Elite Match Ball",
-      "category": "Football",
-      "detail": "Size 5 · Match play",
-      "price": 8900,
-      "image": "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0cc3?auto=format&fit=crop&w=1200&q=88",
-      "description": "A match-inspired football designed for reliable touch and control across training sessions and competitive play.",
-      "specs": [
-        {
-          "label": "Category",
-          "value": "Football"
-        },
-        {
-          "label": "Size",
-          "value": "5"
-        },
-        {
-          "label": "Use",
-          "value": "Training and match play"
-        }
-      ],
-      "inStock": true,
-      "stock": 18,
-      "status": "Active"
-    },
-    {
-      "slug": "carbon-edge-stick",
-      "tag": "Athlete pick",
-      "name": "Carbon Edge Stick",
-      "category": "Hockey",
-      "detail": "90% carbon · Performance stick",
-      "price": 19500,
-      "image": "https://www.fih.hockey/static-assets/waf-images/64/79/75/1-1/TPqhUFHVv9.jpg?v=5.29&w=1024",
-      "description": "A performance-focused hockey stick for players looking for a responsive feel and confident control.",
-      "specs": [
-        {
-          "label": "Category",
-          "value": "Hockey"
-        },
-        {
-          "label": "Construction",
-          "value": "90% carbon"
-        },
-        {
-          "label": "Use",
-          "value": "Training and competition"
-        }
-      ],
-      "inStock": true,
-      "stock": 18,
-      "status": "Active"
-    },
-    {
-      "slug": "pro-grip-gloves",
-      "tag": "Limited drop",
-      "name": "Pro Grip Gloves",
-      "category": "Cricket",
-      "detail": "Batting · Secure grip",
-      "price": 4200,
-      "oldPrice": 4800,
-      "image": "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1200&q=88",
-      "description": "Comfortable batting gloves with a secure grip and protective feel for long sessions at the crease.",
-      "specs": [
-        {
-          "label": "Category",
-          "value": "Cricket"
-        },
-        {
-          "label": "Type",
-          "value": "Batting gloves"
-        },
-        {
-          "label": "Use",
-          "value": "Practice and matches"
-        }
-      ],
-      "inStock": true,
-      "stock": 18,
-      "status": "Active"
-    }
-  ],
+  "products": [],
   "coupons": [],
   "settings": {
     "store": "Athletic Dept",
-    "email": "hello@athleticdept.pk",
-    "phone": "+92 300 0000000",
-    "shipping": 250,
-    "freeShipping": 5000,
-    "returns": 7
+    "email": "",
+    "phone": "",
+    "shipping": 0,
+    "freeShipping": 0,
+    "returns": 0
   }
 }
