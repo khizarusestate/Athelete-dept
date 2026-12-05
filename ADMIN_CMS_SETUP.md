@@ -20,6 +20,9 @@ Never put secrets in a `NEXT_PUBLIC_*` variable or client-side code. Do not comm
 
 - Public storefront reads active catalogue products and computed availability.
 - Product detail pages add items to a browser-local shopping bag.
+- Storefront equipment search and Cricket/Football/Hockey category filters are available.
+- Admin can create, pause, activate and delete percentage or fixed-value coupons; checkout validates coupon eligibility and discount on the server.
+- Guest orders receive a private 256-bit tracking link. The encrypted order file stores only the SHA-256 hash of that tracking token; the public tracking endpoint returns status and item summary, not delivery contact details.
 - Cart quantities can be changed or removed; no customer account is required.
 - Guest checkout supports cash on delivery and validates current product prices, active status and remaining stock on the server.
 - Shipping fee and free-shipping threshold are calculated server-side from store settings.
@@ -37,7 +40,8 @@ Never put secrets in a `NEXT_PUBLIC_*` variable or client-side code. Do not comm
 - GitHub Contents API is file-based storage, not a transactional database. Concurrent order writes use GitHub's file SHA as an optimistic concurrency check; a conflicting submission may need the customer to retry.
 - The encrypted order file is still stored in a public repository, but its contents are authenticated ciphertext. Keep `ORDER_DATA_SECRET` private and backed up.
 - Coupon definitions are public catalogue metadata; order/customer information remains encrypted.
-- Reviews and public order tracking are not enabled yet.
+- Product reviews and ratings are not enabled yet.
+- Checkout includes a basic honeypot against simple bots, but it does not replace a production-grade rate limiter or abuse-prevention service.
 - If the production domain changes, register passkeys again on the new domain.
 
 ## First-time passkey registration
