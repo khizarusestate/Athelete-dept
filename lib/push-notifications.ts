@@ -27,7 +27,7 @@ async function github(method: "GET" | "PUT", body?: unknown) {
 async function readSubscriptions(): Promise<{ subscriptions: StoredSubscription[]; sha: string }> {
   const file = await github("GET");
   if (!file) return { subscriptions: [], sha: "" };
-  const payload = JSON.parse(Buffer.from(String(file.content || "").replace(/\\n/g, ""), "base64").toString("utf8"));
+  const payload = JSON.parse(Buffer.from(String(file.content || "").replace(/\n/g, ""), "base64").toString("utf8"));
   const decipher = createDecipheriv("aes-256-gcm", key(), Buffer.from(payload.iv, "base64"));
   decipher.setAuthTag(Buffer.from(payload.tag, "base64"));
   const clear = Buffer.concat([decipher.update(Buffer.from(payload.data, "base64")), decipher.final()]).toString("utf8");
