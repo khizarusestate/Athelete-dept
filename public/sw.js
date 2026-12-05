@@ -4,8 +4,6 @@ self.addEventListener("push", event => {
   const title = data.title || "Athletic Dept.";
   const options = {
     body: data.body || "You have a new store update.",
-    icon: "/icon-192.png",
-    badge: "/icon-192.png",
     tag: data.tag || "athletic-dept-update",
     renotify: true,
     data: { url: data.url || "/admin" }
