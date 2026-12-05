@@ -3,7 +3,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from "crypt
 export type OrderItem = { slug: string; name: string; image: string; price: number; quantity: number };
 export type StoreOrder = {
   id: string; customer: string; phone: string; email?: string; city: string; address: string;
-  date: string; amount: number; shipping: number; status: "Pending"|"Processing"|"Shipped"|"Delivered"|"Cancelled";
+  date: string; amount: number; shipping: number; discount?: number; couponCode?: string; status: "Pending"|"Processing"|"Shipped"|"Delivered"|"Cancelled";
   payment: "COD"; items: OrderItem[];
 };
 
