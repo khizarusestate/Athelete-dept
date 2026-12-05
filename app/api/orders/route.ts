@@ -51,7 +51,7 @@ export async function POST(request:Request) {
     const discount=applied?.discount||0;
     const freeShipping=Number(store.settings.freeShipping||0);
     const shipping=freeShipping>0&&subtotal-discount>=freeShipping?0:Number(store.settings.shipping||0);
-    const order:StoreOrder={id:"AD-"+randomUUID().slice(0,8).toUpperCase(),customer,phone,email:email||undefined,city,address,date:new Date().toISOString(),amount:subtotal-discount+shipping,shipping,discount,couponCode:applied?.coupon.code,status:"Pending",payment:"COD",items};
+    const order:StoreOrder={id:"AD-"+randomUUID().replaceAll("-","").slice(0,12).toUpperCase(),customer,phone,email:email||undefined,city,address,date:new Date().toISOString(),amount:subtotal-discount+shipping,shipping,discount,couponCode:applied?.coupon.code,status:"Pending",payment:"COD",items};
     await writeOrders([order,...stored.orders],stored.sha);
     return NextResponse.json({ok:true,orderId:order.id,total:order.amount},{status:201});
   } catch(e) { return NextResponse.json({error:e instanceof Error?e.message:"Unable to place order"},{status:503}); }
