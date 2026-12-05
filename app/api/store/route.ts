@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { isAdminSession } from "@/lib/admin-passkeys";
+import { readOrders, writeOrders } from "@/lib/order-storage";
 
 export const dynamic = "force-dynamic";
 const ownerRepo = () => process.env.GITHUB_REPOSITORY || "khizarusestate/ladiesgarments";
 const filePath = "data/store.json";
-async function githubRequest(method: string, body?: unknown) {
+
+async function githubRequest(method: "GET" | "PUT", body?: unknown, sha?: string) {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error("Missing GITHUB_TOKEN environment variable");
   const response = await fetch(`https://api.github.com/repos/${ownerRepo()}/contents/${filePath}`, {
@@ -16,29 +18,35 @@ async function githubRequest(method: string, body?: unknown) {
   if (!response.ok) throw new Error(result.message || "GitHub CMS request failed");
   return result;
 }
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const file = await githubRequest("GET");
     const encoded = String(file.content || "").replace(/\n/g, "");
     const store = JSON.parse(Buffer.from(encoded, "base64").toString("utf8"));
-    return NextResponse.json(store, { headers: { "Cache-Control": "no-store, max-age=0" } });
+    const authenticated = isAdminSession(request.headers.get("cookie") || "");
+    if (authenticated) {
+      const { orders } = await readOrders();
+      return NextResponse.json({ ...store, orders, coupons: Array.isArray(store.coupons) ? store.coupons : [] }, { headers: { "Cache-Control": "no-store, max-age=0" } });
+    }
+    return NextResponse.json({ ...store, orders: [], coupons: [] }, { headers: { "Cache-Control": "no-store, max-age=0" } });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to load store data" }, { status: 503 });
   }
 }
 export async function PUT(request: Request) {
-  if (!isAdminSession(request.headers.get("cookie") || "")) {
-    return NextResponse.json({ error: "Admin session required" }, { status: 401 });
-  }
+  if (!isAdminSession(request.headers.get("cookie") || "")) return NextResponse.json({ error: "Admin session required" }, { status: 401 });
   try {
     const store = await request.json();
     if (!store || !Array.isArray(store.products) || !Array.isArray(store.orders) || !Array.isArray(store.coupons) || !store.settings) {
       return NextResponse.json({ error: "Invalid store data" }, { status: 400 });
     }
+    const { sha } = await readOrders();
+    await writeOrders(store.orders, sha);
+    const publicStore = { products: store.products, coupons: store.coupons, settings: store.settings };
     const current = await githubRequest("GET");
-    const content = Buffer.from(JSON.stringify(store, null, 2), "utf8").toString("base64");
-    await githubRequest("PUT", { message: "Update Athletic Dept store data", content, sha: current.sha });
-    return NextResponse.json({ ok: true, message: "Store data saved to GitHub" });
+    const content = Buffer.from(JSON.stringify(publicStore, null, 2), "utf8").toString("base64");
+    await githubRequest("PUT", { message: "Update Athletic Dept catalogue and settings", content, sha: current.sha });
+    return NextResponse.json({ ok: true, message: "Store data saved securely" });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to save store data" }, { status: 503 });
   }
