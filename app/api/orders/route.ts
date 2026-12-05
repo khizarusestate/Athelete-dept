@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { randomUUID } from "crypto";
+import { createHash, randomBytes, randomUUID } from "crypto";
 import { isAdminSession } from "@/lib/admin-passkeys";
 import { readOrders, writeOrders, type StoreOrder } from "@/lib/order-storage";
 import { findCoupon, type Coupon } from "@/lib/coupons";
@@ -51,8 +51,9 @@ export async function POST(request:Request) {
     const discount=applied?.discount||0;
     const freeShipping=Number(store.settings.freeShipping||0);
     const shipping=freeShipping>0&&subtotal-discount>=freeShipping?0:Number(store.settings.shipping||0);
-    const order:StoreOrder={id:"AD-"+randomUUID().replaceAll("-","").slice(0,12).toUpperCase(),customer,phone,email:email||undefined,city,address,date:new Date().toISOString(),amount:subtotal-discount+shipping,shipping,discount,couponCode:applied?.coupon.code,status:"Pending",payment:"COD",items};
+    const trackingToken=randomBytes(32).toString("hex");
+    const order:StoreOrder={id:"AD-"+randomUUID().replaceAll("-","").slice(0,12).toUpperCase(),trackingTokenHash:createHash("sha256").update(trackingToken).digest("hex"),customer,phone,email:email||undefined,city,address,date:new Date().toISOString(),amount:subtotal-discount+shipping,shipping,discount,couponCode:applied?.coupon.code,status:"Pending",payment:"COD",items};
     await writeOrders([order,...stored.orders],stored.sha);
-    return NextResponse.json({ok:true,orderId:order.id,total:order.amount},{status:201});
+    return NextResponse.json({ok:true,orderId:order.id,total:order.amount,trackingToken},{status:201});
   } catch(e) { return NextResponse.json({error:e instanceof Error?e.message:"Unable to place order"},{status:503}); }
 }
