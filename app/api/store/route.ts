@@ -26,7 +26,13 @@ export async function GET(request: Request) {
     const authenticated = isAdminSession(request.headers.get("cookie") || "");
     if (authenticated) {
       const { orders } = await readOrders();
-      return NextResponse.json({ ...store, orders, coupons: Array.isArray(store.coupons) ? store.coupons : [] }, { headers: { "Cache-Control": "no-store, max-age=0" } });
+      const reserved = new Map<string, number>();
+      for (const order of orders) if (order.status !== "Cancelled") for (const item of order.items) reserved.set(item.slug, (reserved.get(item.slug) || 0) + item.quantity);
+      const products = store.products.map((product: {slug:string;stock:number;inStock:boolean}) => {
+        const availableStock = Math.max(0, Number(product.stock || 0) - (reserved.get(product.slug) || 0));
+        return { ...product, availableStock, inStock: availableStock > 0 };
+      });
+      return NextResponse.json({ ...store, products, orders, coupons: Array.isArray(store.coupons) ? store.coupons : [] }, { headers: { "Cache-Control": "no-store, max-age=0" } });
     }
     const { orders } = await readOrders();
     const reserved = new Map<string, number>();
