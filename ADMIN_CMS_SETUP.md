@@ -28,7 +28,7 @@ Never put secrets in a `NEXT_PUBLIC_*` variable or client-side code. Do not comm
 - Shipping fee and free-shipping threshold are calculated server-side from store settings.
 - Orders are saved in a separate encrypted GitHub file. The public catalogue does not contain customer/order data.
 - Admin order and customer screens read decrypted records only after a valid admin session.
-- Admin can update order status and export order records to CSV.
+- Admin can update order status, export order records to CSV and open a prefilled WhatsApp message for a customer from the order desk.
 - Product, inventory and store settings changes are committed through the server-side GitHub API.
 - Stock reservations are calculated from all non-cancelled orders. Cancelled orders release their reserved quantity.
 - Admin PIN and passkey authentication remain server-side. Passkeys store public credential material only, not biometric data.
@@ -36,7 +36,7 @@ Never put secrets in a `NEXT_PUBLIC_*` variable or client-side code. Do not comm
 ## Important operational limits
 
 - This deployment currently accepts **Cash on Delivery only**. JazzCash/Easypaisa require merchant credentials, callback/webhook configuration and a payment verification flow; do not mark a transfer as paid based only on a customer screenshot.
-- WhatsApp notifications are not automated. An approved WhatsApp Business API integration or a manual click-to-chat workflow is needed.
+- WhatsApp updates are manual click-to-chat links from the admin order desk. Automated WhatsApp notifications still require an approved WhatsApp Business API account and credentials.
 - GitHub Contents API is file-based storage, not a transactional database. Concurrent order writes use GitHub's file SHA as an optimistic concurrency check; a conflicting submission may need the customer to retry.
 - The encrypted order file is still stored in a public repository, but its contents are authenticated ciphertext. Keep `ORDER_DATA_SECRET` private and backed up.
 - Coupon definitions are public catalogue metadata; order/customer information remains encrypted.
