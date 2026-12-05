@@ -22,6 +22,7 @@ export async function GET(request:Request) {
 export async function POST(request:Request) {
   try {
     const body=await request.json();
+    if(typeof body.website==="string"&&body.website.trim()) return NextResponse.json({error:"Unable to process this order."},{status:400});
     const customer=String(body.customer||"").trim();
     const phone=String(body.phone||"").trim();
     const city=String(body.city||"").trim();
