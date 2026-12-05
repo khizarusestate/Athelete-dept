@@ -790,3 +790,10 @@ a{color:inherit;text-decoration:none}
 .tracking-total{display:flex;justify-content:space-between;padding:18px 0;font-size:13px}
 .tracking-note{margin:10px 0 0;color:#777;font-size:10px;line-height:1.7}
 @media(max-width:560px){.tracking-steps{gap:4px}.tracking-steps>div{font-size:8px}.tracking-steps i{width:30px;height:30px}.tracking-head h2{font-size:22px}}
+
+
+.catalogue-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:54px 20px;border:1px dashed rgba(255,255,255,.2);text-align:center}
+.catalogue-empty b{font:500 28px "Cormorant Garamond",serif}
+.catalogue-empty span{color:#888;font-size:12px}
+.catalogue-empty button{margin-top:8px;padding:10px 16px;background:transparent;border:1px solid var(--red);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
