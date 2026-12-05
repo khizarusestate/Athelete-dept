@@ -35,7 +35,7 @@ export async function GET(request: Request) {
       const availableStock = Math.max(0, Number(product.stock || 0) - (reserved.get(product.slug) || 0));
       return { ...product, availableStock, inStock: availableStock > 0 };
     });
-    return NextResponse.json({ ...store, products, orders: [], coupons: [] }, { headers: { "Cache-Control": "no-store, max-age=0" } });
+    return NextResponse.json({ ...store, products, orders: [], coupons: Array.isArray(store.coupons) ? store.coupons : [] }, { headers: { "Cache-Control": "no-store, max-age=0" } });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to load store data" }, { status: 503 });
   }
