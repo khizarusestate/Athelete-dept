@@ -8,7 +8,7 @@ export async function POST(request:Request) {
       return NextResponse.json({error:"Enter a valid coupon code and order subtotal."},{status:400});
     const token=process.env.GITHUB_TOKEN;
     if(!token) throw new Error("Missing GITHUB_TOKEN environment variable");
-    const response=await fetch(\`https://api.github.com/repos/\${repository()}/contents/data/store.json\`,{cache:"no-store",headers:{Authorization:\`Bearer \${token}\`,Accept:"application/vnd.github+json"}});
+    const response=await fetch("https://api.github.com/repos/"+repository()+"/contents/data/store.json",{cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
     const file=await response.json();
     if(!response.ok) throw new Error(file.message||"Unable to validate coupon");
     const store=JSON.parse(Buffer.from(String(file.content||"").replace(/\n/g,""),"base64").toString("utf8"));
