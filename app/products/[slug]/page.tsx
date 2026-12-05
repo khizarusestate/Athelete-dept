@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, ShieldCheck, Truck } from "lucide-react";
 import { products as fallbackProducts, formatPrice } from "../../lib/products";
 import { useEffect, useState } from "react";
+import { addToCart } from "@/lib/cart";
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
@@ -27,7 +28,7 @@ export default function ProductDetailPage() {
         <Link className="pd-brand" href="/" aria-label="Athletic Dept home">
           <span className="pd-mark">A</span><span><b>ATHLETIC</b><b>DEPT</b></span>
         </Link>
-        <Link className="pd-back" href="/"><ArrowLeft size={16}/> Back to shop</Link>
+        <div className="pd-header-actions"><Link className="pd-back" href="/cart">Shopping bag</Link><Link className="pd-back" href="/"><ArrowLeft size={16}/> Back to shop</Link></div>
       </header>
 
       <div className="pd-crumb"><Link href="/">Home</Link><span>/</span><span>{product.category}</span><span>/</span><span>{product.name}</span></div>
@@ -48,10 +49,10 @@ export default function ProductDetailPage() {
           <p className="pd-description">{product.description}</p>
 
           <div className="pd-actions">
-            <Link className="pd-add" href="/#shortlist">
-              Continue shopping <ArrowUpRight size={19}/>
-            </Link>
-            <p>Shopping bag and guest checkout are coming in the next step.</p>
+            <button className="pd-add" type="button" disabled={!product.inStock} onClick={() => addToCart({slug:product.slug,name:product.name,image:product.image,price:product.price})}>
+              {product.inStock ? "Add to shopping bag" : "Currently unavailable"} <ArrowUpRight size={19}/>
+            </button>
+            <Link className="pd-continue" href="/cart">View shopping bag</Link>
           </div>
 
           <div className="pd-benefits">
