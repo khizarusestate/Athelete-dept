@@ -748,3 +748,26 @@ a{color:inherit;text-decoration:none}
 .shop-footer a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
 .spin{animation:shop-spin 1s linear infinite}@keyframes shop-spin{to{transform:rotate(360deg)}}
 @media(max-width:760px){.shop-content{padding:52px 0 75px}.cart-layout,.checkout-layout{grid-template-columns:1fr;gap:28px}.cart-line{grid-template-columns:82px minmax(0,1fr);gap:14px}.cart-line>img{width:82px;height:100px}.cart-line>strong{grid-column:2}.cart-line-info h2{font-size:21px}.shop-header{height:70px}.shop-header>a,.shop-header>span{font-size:8px;letter-spacing:.1em}.pd-header-actions{gap:12px}.shop-footer{font-size:8px}}
+
+
+/* Athletic Dept. catalogue controls and coupon fields */
+.catalogue-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:28px 0 10px;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.catalogue-search{flex:1;max-width:340px}
+.catalogue-search input{width:100%;height:44px;padding:0 14px;background:#101010;border:1px solid rgba(255,255,255,.18);color:#fff;font:13px Jost,sans-serif;outline:none}
+.catalogue-search input:focus{border-color:var(--red)}
+.catalogue-filters{display:flex;gap:7px;flex-wrap:wrap}
+.catalogue-filters button{height:36px;padding:0 13px;background:transparent;border:1px solid rgba(255,255,255,.18);color:#aaa;font:10px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.catalogue-filters button.active,.catalogue-filters button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.catalogue-count{margin:0 0 16px;color:#888;font-size:9px;letter-spacing:.18em}
+.adm-coupon-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px;align-items:end;margin-bottom:24px;padding:20px}
+.adm-coupon-form label{display:flex;flex-direction:column;gap:8px;color:#aaa;font-size:9px;letter-spacing:.13em}
+.adm-coupon-form input,.adm-coupon-form select{width:100%;min-width:0;height:42px;padding:0 10px;background:#0b0b0b;border:1px solid #333;color:#fff}
+.checkout-coupon{display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid rgba(255,255,255,.14)}
+.checkout-coupon>label{color:#aaa;font-size:9px;letter-spacing:.14em}
+.checkout-coupon>div{display:flex;gap:8px}
+.checkout-coupon input{flex:1;min-width:0;padding:12px;background:#080808;border:1px solid #333;color:#fff}
+.checkout-coupon button{padding:0 15px;background:#252525;border:1px solid #555;color:#fff;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.checkout-coupon button:disabled{opacity:.5;cursor:wait}
+.checkout-coupon small{color:#aaa;font-size:10px}
+@media(max-width:900px){.adm-coupon-form{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-coupon-form button{grid-column:1/-1}}
+@media(max-width:650px){.catalogue-tools{align-items:stretch;flex-direction:column}.catalogue-search{max-width:none}.catalogue-filters{display:grid;grid-template-columns:repeat(4,1fr)}.catalogue-filters button{padding:0 6px;font-size:9px}.adm-coupon-form{grid-template-columns:1fr}.adm-coupon-form button{grid-column:auto}}
