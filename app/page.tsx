@@ -7,9 +7,9 @@ import { products as fallbackProducts, formatPrice } from "./lib/products";
 
 const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=88`;
 const sports = [
-  { n: "01", name: "Cricket", sub: "Own the crease.", count: "120+ products", img: u("1531415074968-036ba1b575da", 1200) },
-  { n: "02", name: "Football", sub: "Make your moment.", count: "86+ products", img: u("1574629810360-7efbbe195018", 1200) },
-  { n: "03", name: "Hockey", sub: "Play beyond limits.", count: "64+ products", img: "https://www.fih.hockey/static-assets/waf-images/64/79/75/1-1/TPqhUFHVv9.jpg?v=5.29&w=1024" },
+  { n: "01", name: "Cricket", sub: "Own the crease.", img: u("1531415074968-036ba1b575da", 1200) },
+  { n: "02", name: "Football", sub: "Make your moment.", img: u("1574629810360-7efbbe195018", 1200) },
+  { n: "03", name: "Hockey", sub: "Play beyond limits.", img: "https://www.fih.hockey/static-assets/waf-images/64/79/75/1-1/TPqhUFHVv9.jpg?v=5.29&w=1024" },
 ];
 
 const flames = [
@@ -196,7 +196,7 @@ export default function Home() {
                 <span className="sport-shade" aria-hidden="true" />
                 <span className="sport-top"><span>ATHLETIC DEPT</span><span>{s.n}</span></span>
                 <span className="sport-orbit" aria-hidden="true" />
-                <div className="sport-in"><small>{s.n} / {s.count}</small><h3 className="serif">{s.name}</h3><p>{s.sub}</p><span className="sport-action">Explore sport <ArrowUpRight size={17} /></span></div>
+                <div className="sport-in"><small>{s.n} / {storeProducts.filter(p => p.category === s.name).length} products</small><h3 className="serif">{s.name}</h3><p>{s.sub}</p><span className="sport-action">Explore sport <ArrowUpRight size={17} /></span></div>
               </a>
             ))}
           </div>
