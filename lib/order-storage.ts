@@ -32,7 +32,7 @@ async function github(method: "GET"|"PUT", body?: unknown, sha?: string) {
 export async function readOrders(): Promise<{orders:StoreOrder[];sha:string}> {
   const file=await github("GET");
   if (!file) return {orders:[],sha:""};
-  const raw=Buffer.from(String(file.content||"").replace(/\\n/g,""),"base64").toString("utf8");
+  const raw=Buffer.from(String(file.content||"").replace(/\n/g,""),"base64").toString("utf8");
   const payload=JSON.parse(raw) as {iv:string;tag:string;data:string};
   const decipher=createDecipheriv("aes-256-gcm",encryptionKey(),Buffer.from(payload.iv,"base64"));
   decipher.setAuthTag(Buffer.from(payload.tag,"base64"));
