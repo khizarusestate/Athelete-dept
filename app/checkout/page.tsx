@@ -5,7 +5,7 @@ import {ArrowLeft,ArrowRight,CheckCircle2,LoaderCircle,ShieldCheck,Truck} from "
 import {readCart,writeCart,type CartLine} from "@/lib/cart";
 import {formatPrice} from "@/app/lib/products";
 export default function CheckoutPage(){
- const [items,setItems]=useState<CartLine[]>([]);const [settings,setSettings]=useState({shipping:250,freeShipping:5000});const [couponCode,setCouponCode]=useState("");const [appliedCoupon,setAppliedCoupon]=useState("");const [discount,setDiscount]=useState(0);const [couponMessage,setCouponMessage]=useState("");const [couponBusy,setCouponBusy]=useState(false);
+ const [items,setItems]=useState<CartLine[]>([]);const [settings,setSettings]=useState({shipping:0,freeShipping:0});const [couponCode,setCouponCode]=useState("");const [appliedCoupon,setAppliedCoupon]=useState("");const [discount,setDiscount]=useState(0);const [couponMessage,setCouponMessage]=useState("");const [couponBusy,setCouponBusy]=useState(false);
  const [form,setForm]=useState({customer:"",phone:"",email:"",city:"",address:"",website:""});
  const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [complete,setComplete]=useState("");const [trackingToken,setTrackingToken]=useState("");
  useEffect(()=>{setItems(readCart());fetch("/api/store",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(s=>{if(s?.settings)setSettings({shipping:Number(s.settings.shipping||0),freeShipping:Number(s.settings.freeShipping||0)});}).catch(()=>{});},[]);
