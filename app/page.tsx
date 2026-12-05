@@ -23,8 +23,9 @@ export default function Home() {
   const [phase, setPhase] = useState<"intro" | "out" | "done">("intro");
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [storeProducts, setStoreProducts] = useState(fallbackProducts);
+  const [storeProducts, setStoreProducts] = useState(fallbackProducts);const [catalogueQuery,setCatalogueQuery]=useState("");const [catalogueCategory,setCatalogueCategory]=useState("All");
   useEffect(() => { fetch("/api/store", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => { if (data?.products) setStoreProducts(data.products.filter((p: {status?:string}) => p.status !== "Draft")); }).catch(() => {}); }, []);
+  const visibleProducts=storeProducts.filter(p=>(p.name+" "+p.category+" "+p.detail).toLowerCase().includes(catalogueQuery.toLowerCase())&&(catalogueCategory==="All"||p.category===catalogueCategory));
   const menuTapCount = useRef(0);
   const router = useRouter();
 
@@ -204,7 +205,7 @@ export default function Home() {
 
         <section className="sec" id="shortlist">
           <div className="sec-head"><h2 className="h2 serif"><span className="out" data-c>The good</span> <span className="red" data-c style={d(".25s")}>stuff.</span></h2><a className="link" href="#shortlist">View all equipment</a></div>
-          <div className="grid">{storeProducts.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.image} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>
+          <div className="catalogue-tools"><label className="catalogue-search"><span className="sr-only">Search equipment</span><input value={catalogueQuery} onChange={e=>setCatalogueQuery(e.target.value)} placeholder="Search equipment..." /></label><div className="catalogue-filters" aria-label="Filter by sport">{["All","Cricket","Football","Hockey"].map(category=><button type="button" key={category} className={catalogueCategory===category?"active":""} onClick={()=>setCatalogueCategory(category)}>{category}</button>)}</div></div><p className="catalogue-count">{visibleProducts.length} ITEMS / {catalogueCategory.toUpperCase()}</p><div className="grid">{visibleProducts.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.image} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>
         </section>
 
         <section className="std" id="standard">
