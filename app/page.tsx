@@ -167,7 +167,7 @@ export default function Home() {
             <span className="lg-word"><b>Athletic</b><b>Dept</b></span>
           </a>
           <div className="hd-r">
-            <a className="hd-cta" href="#shortlist">Shop now<ArrowUpRight size={16} /></a>
+            <a className="hd-cart" href="/cart">Bag</a><a className="hd-cta" href="#shortlist">Shop now<ArrowUpRight size={16} /></a>
             <button className={`mb${menu ? " on" : ""}`} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={handleMenuTap}>
               <span className="mb-t">{menu ? "Close" : "Menu"}</span><span className="mb-i" aria-hidden="true"><i /><i /><i /></span>
             </button>
