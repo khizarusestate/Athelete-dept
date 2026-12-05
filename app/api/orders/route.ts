@@ -3,6 +3,7 @@ import { createHash, randomBytes, randomUUID } from "crypto";
 import { isAdminSession } from "@/lib/admin-passkeys";
 import { readOrders, writeOrders, type StoreOrder } from "@/lib/order-storage";
 import { findCoupon, type Coupon } from "@/lib/coupons";
+import { notifyAdminsOfOrder } from "@/lib/push-notifications";
 
 export const dynamic="force-dynamic";
 const repoName=()=>process.env.GITHUB_REPOSITORY||"khizarusestate/ladiesgarments";
@@ -55,6 +56,8 @@ export async function POST(request:Request) {
     const trackingToken=randomBytes(32).toString("hex");
     const order:StoreOrder={id:"AD-"+randomUUID().replaceAll("-","").slice(0,12).toUpperCase(),trackingTokenHash:createHash("sha256").update(trackingToken).digest("hex"),customer,phone,email:email||undefined,city,address,date:new Date().toISOString(),amount:subtotal-discount+shipping,shipping,discount,couponCode:applied?.coupon.code,status:"Pending",payment:"COD",items};
     await writeOrders([order,...stored.orders],stored.sha);
+    try { await notifyAdminsOfOrder({ id: order.id, customer: order.customer, amount: order.amount }); }
+    catch (pushError) { console.error("Admin push notification failed:", pushError); }
     return NextResponse.json({ok:true,orderId:order.id,total:order.amount,trackingToken},{status:201});
   } catch(e) { return NextResponse.json({error:e instanceof Error?e.message:"Unable to place order"},{status:503}); }
 }
