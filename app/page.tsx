@@ -189,7 +189,7 @@ export default function Home() {
         </section>
 
         <section id="sports">
-          <div className="sports-head"><h2 className="h2 serif out" data-c>Your sport.</h2><p data-r style={d(".3s")}>15 sports. One standard.</p></div>
+          <div className="sports-head"><h2 className="h2 serif out" data-c>Your sport.</h2><p data-r style={d(".3s")}>Featured sports. One standard.</p></div>
           <div className="sports">
             {sports.map((s) => (
               <a href="#shortlist" className="sport" key={s.name}>
