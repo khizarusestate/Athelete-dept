@@ -1,8 +1,26 @@
+export const SPORT_CATEGORIES = [
+  "Cricket",
+  "Football",
+  "Hockey",
+  "Basketball",
+  "Tennis",
+  "Badminton",
+  "Volleyball",
+  "Table Tennis",
+  "Squash",
+  "Boxing & Martial Arts",
+  "Gym & Fitness",
+  "Running",
+  "Swimming",
+  "Cycling",
+  "Outdoor & Camping"
+] as const;
+
 export type StoreProduct = {
   slug: string;
   tag: string;
   name: string;
-  category: "Cricket" | "Football" | "Hockey";
+  category: string;
   detail: string;
   price: number;
   oldPrice?: number;
