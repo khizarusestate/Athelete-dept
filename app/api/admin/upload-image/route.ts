@@ -5,7 +5,7 @@ import { isAdminSession } from "@/lib/admin-passkeys";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ownerRepo = () => process.env.GITHUB_REPOSITORY || "khizarusestate/Athelete-dept";
+const ownerRepo = () => "khizarusestate/Athelete-dept";
 const mimeExtensions: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
