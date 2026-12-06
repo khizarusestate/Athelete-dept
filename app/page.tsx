@@ -19,12 +19,61 @@ const flames = [
 const links = [{ n: "Sports", h: "#sports" }, { n: "Shortlist", h: "#shortlist" }, { n: "Standard", h: "#standard" }];
 const d = (s: string) => ({ "--d": s }) as React.CSSProperties;
 
+function preloadImage(src: string): Promise<void> {
+  return new Promise((resolve) => {
+    const image = new Image();
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      resolve();
+    };
+    const timeout = window.setTimeout(finish, 8000);
+    image.onload = finish;
+    image.onerror = finish;
+    image.src = src;
+    if (image.complete) finish();
+  });
+}
+
 export default function Home() {
   const [phase, setPhase] = useState<"intro" | "out" | "done">("intro");
+  const [animationComplete, setAnimationComplete] = useState(false);
+  const [imagesReady, setImagesReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const [storeProducts, setStoreProducts] = useState(fallbackProducts);const [catalogueQuery,setCatalogueQuery]=useState("");const [catalogueCategory,setCatalogueCategory]=useState("All");
-  useEffect(() => { fetch("/api/store", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => { if (data?.products) setStoreProducts(data.products.filter((p: {status?:string}) => p.status !== "Draft")); }).catch(() => {}); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    const loadStoreImages = async () => {
+      let productsToPreload = fallbackProducts;
+      try {
+        const response = await fetch("/api/store", { cache: "no-store" });
+        const data = response.ok ? await response.json() : null;
+        if (Array.isArray(data?.products)) {
+          productsToPreload = data.products.filter((p: { status?: string }) => p.status !== "Draft");
+          if (!cancelled) setStoreProducts(productsToPreload);
+        }
+      } catch {
+        // Keep the fallback catalogue and continue with its available images.
+      }
+
+      const imageUrls = [
+        ...sports.map((sport) => sport.img),
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=2400&q=92",
+        "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1400&q=90",
+        ...productsToPreload.map((product) => product.image),
+      ].filter((url): url is string => typeof url === "string" && url.trim().length > 0);
+      await Promise.race([
+        Promise.all(imageUrls.map(preloadImage)),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 12000)),
+      ]);
+      if (!cancelled) setImagesReady(true);
+    };
+    void loadStoreImages();
+    return () => { cancelled = true; };
+  }, []);
   const availableCategories=Array.from(new Set(storeProducts.map(p=>p.category.trim()).filter(Boolean)));
   const visibleProducts=storeProducts.filter(p=>(p.name+" "+p.category+" "+p.detail).toLowerCase().includes(catalogueQuery.toLowerCase())&&(catalogueCategory==="All"||p.category===catalogueCategory));
   const menuTapCount = useRef(0);
@@ -45,11 +94,22 @@ export default function Home() {
   const ready = phase !== "intro";
 
   useEffect(() => {
-    if (phase === "done") { document.body.style.overflow = ""; return; }
+    const timer = window.setTimeout(() => setAnimationComplete(true), 4000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (phase === "done") {
+      document.body.style.overflow = menu ? "hidden" : "";
+      return;
+    }
     document.body.style.overflow = "hidden";
-    const t = setTimeout(() => setPhase(phase === "intro" ? "out" : "done"), phase === "intro" ? 4000 : 1000);
-    return () => clearTimeout(t);
-  }, [phase]);
+    if (phase === "intro" && animationComplete && imagesReady) setPhase("out");
+    if (phase === "out") {
+      const timer = window.setTimeout(() => setPhase("done"), 1000);
+      return () => window.clearTimeout(timer);
+    }
+  }, [phase, animationComplete, imagesReady, menu]);
 
   useEffect(() => {
     if (phase !== "done") return;
@@ -137,7 +197,7 @@ export default function Home() {
   return (
     <>
       {phase !== "done" && (
-        <div className={`intro-wrap${phase === "out" ? " lift" : ""}`} onClick={() => setPhase("out")}>
+        <div className={`intro-wrap${phase === "out" ? " lift" : ""}`}>
           <div className="intro">
             <div className="intro-bloom" aria-hidden="true" />
             <div className="intro-stage">
