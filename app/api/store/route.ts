@@ -3,7 +3,7 @@ import { isAdminSession } from "@/lib/admin-passkeys";
 import { readOrders, writeOrders } from "@/lib/order-storage";
 
 export const dynamic = "force-dynamic";
-const ownerRepo = () => process.env.GITHUB_REPOSITORY || "khizarusestate/ladiesgarments";
+const ownerRepo = () => process.env.GITHUB_REPOSITORY || "khizarusestate/Athelete-dept";
 const filePath = "data/store.json";
 
 async function githubRequest(method: "GET" | "PUT", body?: unknown, sha?: string) {
