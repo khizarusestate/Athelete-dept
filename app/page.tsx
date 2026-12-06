@@ -48,8 +48,10 @@ export default function Home() {
     let cancelled = false;
     const loadStoreImages = async () => {
       let productsToPreload = fallbackProducts;
+      const controller = new AbortController();
+      const fetchTimeout = window.setTimeout(() => controller.abort(), 8000);
       try {
-        const response = await fetch("/api/store", { cache: "no-store" });
+        const response = await fetch("/api/store", { cache: "no-store", signal: controller.signal });
         const data = response.ok ? await response.json() : null;
         if (Array.isArray(data?.products)) {
           productsToPreload = data.products.filter((p: { status?: string }) => p.status !== "Draft");
@@ -57,6 +59,8 @@ export default function Home() {
         }
       } catch {
         // Keep the fallback catalogue and continue with its available images.
+      } finally {
+        window.clearTimeout(fetchTimeout);
       }
 
       const imageUrls = [
@@ -65,10 +69,7 @@ export default function Home() {
         "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1400&q=90",
         ...productsToPreload.map((product) => product.image),
       ].filter((url): url is string => typeof url === "string" && url.trim().length > 0);
-      await Promise.race([
-        Promise.all(imageUrls.map(preloadImage)),
-        new Promise<void>((resolve) => window.setTimeout(resolve, 12000)),
-      ]);
+      await Promise.all(imageUrls.map(preloadImage));
       if (!cancelled) setImagesReady(true);
     };
     void loadStoreImages();
