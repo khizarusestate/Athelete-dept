@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, ShieldCheck, Truck } from "lucide-react";
 import { products as fallbackProducts, formatPrice } from "../../lib/products";
 import { useEffect, useState } from "react";
@@ -9,6 +9,8 @@ import { addToCart } from "@/lib/cart";
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
+  const router = useRouter();
+  const [addedToBag, setAddedToBag] = useState(false);
   const [products, setProducts] = useState(fallbackProducts);
   useEffect(() => { fetch("/api/store", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => { if (data?.products) setProducts(data.products.filter((p: {status?:string}) => p.status !== "Draft")); }).catch(() => {}); }, []);
   const product = products.find((item) => item.slug === params.slug);
@@ -49,9 +51,11 @@ export default function ProductDetailPage() {
           <p className="pd-description">{product.description}</p>
 
           <div className="pd-actions">
-            <button className="pd-add" type="button" disabled={!product.inStock} onClick={() => addToCart({slug:product.slug,name:product.name,image:product.image,price:product.price})}>
+            <button className="pd-add" type="button" disabled={!product.inStock} onClick={() => { addToCart({slug:product.slug,name:product.name,image:product.image,price:product.price}); setAddedToBag(true); window.setTimeout(() => setAddedToBag(false), 3500); }}>
               {product.inStock ? "Add to shopping bag" : "Currently unavailable"} <ArrowUpRight size={19}/>
             </button>
+            <button className="pd-buy-now" type="button" disabled={!product.inStock} onClick={() => { sessionStorage.setItem("athletic-dept-buy-now", JSON.stringify({slug:product.slug,name:product.name,image:product.image,price:product.price,quantity:1})); router.push("/checkout?buyNow=1"); }}>Buy now <ArrowUpRight size={18}/></button>
+            {addedToBag && <div className="pd-added-notice" role="status"><Check size={17}/><span><strong>Added to your bag</strong><small>{product.name} is ready for checkout.</small></span><Link href="/cart">View bag</Link></div>}
             <Link className="pd-continue" href="/cart">View shopping bag</Link>
           </div>
 
