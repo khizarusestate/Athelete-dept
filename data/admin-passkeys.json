@@ -1,3 +1,16 @@
 {
-  "credentials": []
+  "credentials": [
+    {
+      "id": "IZOF7WSAS4xXI_nPVst-eA",
+      "publicKey": "pQECAyYgASFYIHrHA2h3QSHUBUqGrsoiL-KOh0b-1MzsSElFE1PlS2yJIlggWsZiqyLy2zk_xW9LswghpZdXenq4r05hu65kTi3SHcE",
+      "counter": 0,
+      "transports": [
+        "hybrid",
+        "internal"
+      ],
+      "deviceType": "multiDevice",
+      "backedUp": true,
+      "createdAt": "2026-12-06T07:08:32.362Z"
+    }
+  ]
 }
