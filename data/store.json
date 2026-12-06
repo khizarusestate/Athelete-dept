@@ -1,5 +1,30 @@
 {
-  "products": [],
+  "products": [
+    {
+      "slug": "cricket-bat",
+      "name": "Cricket Bat",
+      "category": "Cricket",
+      "detail": "Premium Cricket Bat",
+      "price": 5000,
+      "oldPrice": 5500,
+      "image": "https://raw.githubusercontent.com/khizarusestate/Athelete-dept/main/public/uploads/1796578052021-d4a14580-1f2f-424b-b389-1535b54b08dc.jpg",
+      "tag": "Featured",
+      "description": "Wooden cricket bat with 1 year warranty ",
+      "stock": 5,
+      "status": "Active",
+      "inStock": true,
+      "specs": [
+        {
+          "label": "Category",
+          "value": "Cricket"
+        },
+        {
+          "label": "Availability",
+          "value": "In stock"
+        }
+      ]
+    }
+  ],
   "coupons": [],
   "settings": {
     "store": "Athletic Dept",
