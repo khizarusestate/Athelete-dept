@@ -77,6 +77,23 @@ export default function Home() {
   }, []);
   const availableCategories=Array.from(new Set(storeProducts.map(p=>p.category.trim()).filter(Boolean)));
   const visibleProducts=storeProducts.filter(p=>(p.name+" "+p.category+" "+p.detail).toLowerCase().includes(catalogueQuery.toLowerCase())&&(catalogueCategory==="All"||p.category===catalogueCategory));
+
+  // Product cards arrive after the store API responds and are recreated by filters.
+  // Observe newly rendered cards too, otherwise their data-r opacity stays at zero.
+  useEffect(() => {
+    const cards = document.querySelectorAll("#shortlist .card[data-r]:not(.in)");
+    if (!cards.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [storeProducts, catalogueQuery, catalogueCategory]);
   const menuTapCount = useRef(0);
   const router = useRouter();
 
