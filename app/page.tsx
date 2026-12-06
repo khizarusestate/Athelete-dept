@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, RefreshCw, ShieldCheck, Truck } from "lucide-react";
-import { products as fallbackProducts, formatPrice } from "./lib/products";
+import { products as fallbackProducts, formatPrice, SPORT_CATEGORIES } from "./lib/products";
 
 const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=88`;
 const sports = [
@@ -189,7 +189,7 @@ export default function Home() {
         </section>
 
         <section id="sports">
-          <div className="sports-head"><h2 className="h2 serif out" data-c>Your sport.</h2><p data-r style={d(".3s")}>Three arenas. One standard.</p></div>
+          <div className="sports-head"><h2 className="h2 serif out" data-c>Your sport.</h2><p data-r style={d(".3s")}>15 sports. One standard.</p></div>
           <div className="sports">
             {sports.map((s) => (
               <a href="#shortlist" className="sport" key={s.name}>
@@ -205,7 +205,7 @@ export default function Home() {
 
         <section className="sec" id="shortlist">
           <div className="sec-head"><h2 className="h2 serif"><span className="out" data-c>The good</span> <span className="red" data-c style={d(".25s")}>stuff.</span></h2><a className="link" href="#shortlist">View all equipment</a></div>
-          <div className="catalogue-tools"><label className="catalogue-search"><span className="sr-only">Search equipment</span><input value={catalogueQuery} onChange={e=>setCatalogueQuery(e.target.value)} placeholder="Search equipment..." /></label><div className="catalogue-filters" aria-label="Filter by sport">{["All","Cricket","Football","Hockey"].map(category=><button type="button" key={category} className={catalogueCategory===category?"active":""} onClick={()=>setCatalogueCategory(category)}>{category}</button>)}</div></div><p className="catalogue-count">{visibleProducts.length} ITEMS / {catalogueCategory.toUpperCase()}</p>{visibleProducts.length===0?<div className="catalogue-empty"><b>No equipment found.</b><span>Try another search or sport category.</span><button type="button" onClick={()=>{setCatalogueQuery("");setCatalogueCategory("All")}}>Clear filters</button></div>:<div className="grid">{visibleProducts.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.image} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>}
+          <div className="catalogue-tools"><label className="catalogue-search"><span className="sr-only">Search equipment</span><input value={catalogueQuery} onChange={e=>setCatalogueQuery(e.target.value)} placeholder="Search equipment..." /></label><div className="catalogue-filters" aria-label="Filter by sport">{["All",...SPORT_CATEGORIES].map(category=><button type="button" key={category} className={catalogueCategory===category?"active":""} onClick={()=>setCatalogueCategory(category)}>{category}</button>)}</div></div><p className="catalogue-count">{visibleProducts.length} ITEMS / {catalogueCategory.toUpperCase()}</p>{visibleProducts.length===0?<div className="catalogue-empty"><b>No equipment found.</b><span>Try another search or sport category.</span><button type="button" onClick={()=>{setCatalogueQuery("");setCatalogueCategory("All")}}>Clear filters</button></div>:<div className="grid">{visibleProducts.map((p, i) => <a href={`/products/${p.slug}`} className="card" key={p.slug} data-r style={d(`${i * 0.12}s`)}><div className="card-img"><img src={p.image} alt={p.name} onError={(e) => { e.currentTarget.style.display = "none"; }} /><span className="tag">{p.tag}</span><span className="add">View product</span></div><h3 className="serif">{p.name}</h3><small>{p.category} / {p.detail}</small><div className="price"><strong>{formatPrice(p.price)}</strong>{p.oldPrice && <del>{formatPrice(p.oldPrice)}</del>}</div></a>)}</div>}
         </section>
 
         <section className="std" id="standard">
