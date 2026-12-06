@@ -7,11 +7,11 @@ export type StoreOrder = {
   payment: "COD"; items: OrderItem[];
 };
 
-const repository = () => process.env.GITHUB_REPOSITORY || "khizarusestate/ladiesgarments";
+const repository = () => "khizarusestate/Athelete-dept";
 const filePath = "data/orders.enc.json";
 function encryptionKey() {
   const secret = process.env.ORDER_DATA_SECRET;
-  if (!secret || secret.length < 32) throw new Error("Missing or invalid ORDER_DATA_SECRET (use a random secret of at least 32 characters)");
+  if (!secret || secret.length < 32) throw new Error("Missing or invalid ORDER_DATA_SECRET. Add a random secret of at least 32 characters in Vercel Environment Variables, then redeploy.");
   return createHash("sha256").update(secret).digest();
 }
 async function github(method: "GET"|"PUT", body?: unknown, sha?: string) {
@@ -32,7 +32,7 @@ async function github(method: "GET"|"PUT", body?: unknown, sha?: string) {
 export async function readOrders(): Promise<{orders:StoreOrder[];sha:string}> {
   const file=await github("GET");
   if (!file) return {orders:[],sha:""};
-  const raw=Buffer.from(String(file.content||"").replace(/\n/g,""),"base64").toString("utf8");
+  const raw=Buffer.from(String(file.content||"").replace(/\\n/g,""),"base64").toString("utf8");
   const payload=JSON.parse(raw) as {iv:string;tag:string;data:string};
   const decipher=createDecipheriv("aes-256-gcm",encryptionKey(),Buffer.from(payload.iv,"base64"));
   decipher.setAuthTag(Buffer.from(payload.tag,"base64"));
