@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, RefreshCw, ShieldCheck, Truck } from "lucide-react";
-import { products as fallbackProducts, formatPrice, SPORT_CATEGORIES } from "./lib/products";
+import { products as fallbackProducts, formatPrice } from "./lib/products";
 
 const u = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=88`;
 const sports = [
@@ -25,7 +25,7 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
   const [storeProducts, setStoreProducts] = useState(fallbackProducts);const [catalogueQuery,setCatalogueQuery]=useState("");const [catalogueCategory,setCatalogueCategory]=useState("All");
   useEffect(() => { fetch("/api/store", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => { if (data?.products) setStoreProducts(data.products.filter((p: {status?:string}) => p.status !== "Draft")); }).catch(() => {}); }, []);
-  const availableCategories=Array.from(new Set([...SPORT_CATEGORIES,...storeProducts.map(p=>p.category.trim()).filter(Boolean)]));
+  const availableCategories=Array.from(new Set(storeProducts.map(p=>p.category.trim()).filter(Boolean)));
   const visibleProducts=storeProducts.filter(p=>(p.name+" "+p.category+" "+p.detail).toLowerCase().includes(catalogueQuery.toLowerCase())&&(catalogueCategory==="All"||p.category===catalogueCategory));
   const menuTapCount = useRef(0);
   const router = useRouter();
