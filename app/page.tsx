@@ -263,7 +263,7 @@ export default function Home() {
           <div className="hero-bg" /><div className="hero-shade" /><div className="hero-glow" />
           <div className="hero-flames" aria-hidden="true">{flames.map((f, i) => <i key={i} style={{ left: f.l, height: `${f.h * 100}%`, animationDuration: f.t, animationDelay: f.d }} />)}</div>
           <canvas className="hero-fire" ref={fire} aria-hidden="true" />
-          <div><h1 className="hx" aria-label="Play without limits."><span className="hx-l" aria-hidden="true"><span>Play without</span></span><span className="hx-l" aria-hidden="true"><span className="hx-red">limits.</span></span></h1></div>
+          <div className="hero-copy"><p className="hero-eyebrow"><span /> PERFORMANCE EQUIPMENT <i /> BUILT FOR THE GAME</p><h1 className="hx" aria-label="Play without limits."><span className="hx-l" aria-hidden="true"><span>Play without</span></span><span className="hx-l" aria-hidden="true"><span className="hx-red">limits.</span></span></h1></div>
           <div className="cta fade" style={d("1.2s")}><a className="cta-p" href="#sports">Shop equipment<span className="cta-i"><ArrowUpRight size={20} /></span></a><a className="cta-g" href="#shortlist">Explore</a></div>
         </section>
 
