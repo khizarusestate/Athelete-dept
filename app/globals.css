@@ -902,3 +902,9 @@ html::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffd078 0%
 @keyframes introPulse{0%,100%{opacity:.68;scale:1}50%{opacity:.95;scale:1.12}}
 @keyframes introLogoGlow{from{filter:drop-shadow(0 0 12px rgba(229,9,25,.38)) drop-shadow(0 0 28px rgba(229,9,25,.12))}to{filter:drop-shadow(0 0 23px rgba(255,65,45,.72)) drop-shadow(0 0 58px rgba(229,9,25,.3))}}
 @media(prefers-reduced-motion:reduce){.intro-beam,.intro-lightning,.intro-light-field:before,.intro-light-field:after{animation:none;display:none}.intro-bloom{animation:none;opacity:.75}.intro-logo{animation:none}}
+
+
+/* Admin verification: allow the full gate to scroll on shorter desktop viewports. */
+.gate-shell{overflow-x:hidden;overflow-y:auto}
+.gate-top,.gate-content,.gate-footer{flex-shrink:0}
+.gate-content{margin-top:auto;margin-bottom:auto}
