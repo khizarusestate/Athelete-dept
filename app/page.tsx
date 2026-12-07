@@ -141,9 +141,24 @@ export default function Home() {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { threshold: 0.15 });
+
+    // Reveal the full storefront progressively as each section enters the viewport.
+    const targets = document.querySelectorAll(
+      "main.home > section:not(.hero), main.home > section:not(.hero) > *, main.home .sport, main.home .card, main.home > footer > *"
+    );
+    targets.forEach((el, index) => {
+      el.classList.add("scroll-reveal");
+      (el as HTMLElement).style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 75}ms`);
+    });
+
+    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    }), { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
+
+    targets.forEach((el) => io.observe(el));
     document.querySelectorAll("[data-r],[data-c]").forEach((el) => io.observe(el));
     return () => { window.removeEventListener("scroll", onScroll); io.disconnect(); };
   }, []);
