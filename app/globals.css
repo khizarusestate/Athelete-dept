@@ -869,3 +869,15 @@ html::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffd078 0%
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none;background:rgba(255,255,255,.035)}
 .scroll-progress>span{display:block;width:var(--scroll-progress,0%);height:100%;background:linear-gradient(90deg,#8d000b 0%,#e50919 48%,#ff7a22 82%,#ffe09a 100%);box-shadow:0 0 8px rgba(229,9,25,.9),0 0 18px rgba(255,95,25,.55);transition:width .08s linear}
 @media(prefers-reduced-motion:reduce){.scroll-progress>span{transition:none}}
+
+
+/* Full-page scroll reveal */
+@media (prefers-reduced-motion:no-preference){
+  .home .scroll-reveal{opacity:0;transform:translate3d(0,34px,0);filter:blur(2px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+  .home .scroll-reveal.in{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+  .home .sport.scroll-reveal{transform:translate3d(0,42px,0) scale(.985)}
+  .home .sport.scroll-reveal.in{transform:translate3d(0,0,0) scale(1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .home .scroll-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
