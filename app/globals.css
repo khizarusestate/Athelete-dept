@@ -848,4 +848,4 @@ a{color:inherit;text-decoration:none}
 
 
 /* Move the performance eyebrow and hero headline upward on desktop */
-@media (min-width:1101px){.hero-copy{transform:translateY(-200px)}}
+@media (min-width:1101px){.hero-copy{transform:translateY(-100px)}}
