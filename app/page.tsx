@@ -232,6 +232,7 @@ export default function Home() {
       {phase !== "done" && (
         <div className={`intro-wrap${phase === "out" ? " lift" : ""}`}>
           <div className="intro">
+            <div className="intro-light-field" aria-hidden="true"><i className="intro-beam intro-beam-a" /><i className="intro-beam intro-beam-b" /><i className="intro-beam intro-beam-c" /><i className="intro-lightning" /><i className="intro-lightning intro-lightning-b" /></div>
             <div className="intro-bloom" aria-hidden="true" />
             <div className="intro-stage">
               <div className="intro-logo" role="img" aria-label="Athletic Dept">
